@@ -124,7 +124,7 @@ It is also important that the container element that is passed is ***not*** a `d
 <br>
 
 ## Step Actions
-In addition to the intitial config of each step, authors will also have to pass in actions for moving between steps. Each of these actions has access to the class'es state object, so the current `step`, a `body` object, and `canUpdate` properties are all available.
+In addition to the intitial config of each step, authors will also have to pass in actions for moving between steps. Each of these actions has access to the state object of the class, so the current `step`, a `body` object, and `canUpdate` properties are all available.
 
 
 ```javascript
@@ -140,11 +140,30 @@ const step = {
 
 <br>
 
-Note that if an action is not provided, it also will prevent steps from changing via that element. In addition, an action can also be `async`, meaning that changing from one step to another can wait until that async process finishes before continuing.
+A couple of important notes also should be made.
 
 <br>
 
-Finally, the names of the object keys will be used to connect nodes and actions together. For example, a next button needs to have a `next` key in `config.strings` if a query string or template literal is used, as well as `actions` for the action to be associated with that element.
+First, if an action is not provided, it will prevent steps from changing. Similarly, if an action adds `return false;` in the function body, the class will also treat this as an "exit early" and will not change steps — for example, a validation check failed and the user should not be able to proceed.
+
+<br>
+
+Second, the names of the object keys will be used to connect nodes and actions together. For example, a next button needs to have a `next` key in `config.strings` if a query string or template literal is used, as well as `actions` for the action to be associated with that element.
+
+<br>
+
+Finally, An action can also be `async`, meaning that changing from one step to another can wait until that async process finishes before continuing.
+
+```javascript
+const step = {
+	config: { ... },
+	actions: {
+		next: async (state) => {
+			//this entire function must complete before a step change occurs
+		}
+	}
+}
+```
 
 <br>
 

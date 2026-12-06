@@ -10,7 +10,9 @@ function addEvents(module) {
 			if (!('next' in module.state.step.actions)) return;
 			if (!module.state.canUpdate) return;
 
-			await module.state.step.actions.next(module.state);
+			const canProceed = await module.state.step.actions.next(module.state);
+
+			if (canProceed === false) return;
 
 			const targetStep = getNextStep(1, module);
 
@@ -29,7 +31,9 @@ function addEvents(module) {
 			if (!('back' in module.state.step.actions)) return;
 			if (!module.state.canUpdate) return;
 
-			await module.state.step.actions.back(module.state);
+			const canProceed = await module.state.step.actions.back(module.state);
+
+			if (canProceed === false) return;
 
 			const targetStep = getNextStep(-1, module);
 
