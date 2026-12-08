@@ -20,12 +20,27 @@ function addEvents(module) {
 		closeDialog(module);
 	});
 
-	module.nodes.dialog.addEventListener('click', (event) => {
+	module.nodes.dialog.addEventListener('click', async (event) => {
 		const close = event.target.closest(module.props.strings.close);
 
 		if (!close || !module.nodes.dialog.contains(close)) return;
+		if (module.processing) return;
 
-		closeDialog(module);
+		module.processing = true;
+
+		if (close.hasAttribute(module.props.strings.requestClose)) {
+			try {
+				await module.functions.onRequestClose();
+				closeDialog(module);
+			} catch (error) {
+				console.error(error);
+				module.functions.onRequestCloseError()
+			}
+		} else {
+			closeDialog(module);
+		}
+
+		module.processing = false;
 	});
 
 	module.nodes.dialog.addEventListener('cancel', (event) => {
@@ -44,6 +59,10 @@ function addEvents(module) {
 	});
 
 	module.functions.events?.(module);
+
+	module.emitter?.add(`dialog/${module.id}:close`, () => {
+		closeDialog(module);
+	});
 }
 
 function insideElement(event, rect) {

@@ -49,21 +49,29 @@ By default, a dialog will be moded. However, additional arguments may also be in
 <br>
 
 # Custom Events
-In addition to these paramaters, if authors need to include custom events or side-effects from opening or closing a dialog, they can pass in functions to accomplish this:
+In addition to these paramaters, if authors need to include specific behaviors for opening or closing a dialog they can pass in functions to accomplish this:
 
 ```javascript
 const args = {
 	functions: {
-		events: eventFn,
+		onRequestClose: requestCloseFn,
+		onRequestCloseError: requestCloseErrorFn,
 		dialogOpened: openedFn,
-		dialogClosed: closedFn
+		dialogClosed: closedFnk,
+		events: eventsFn,
 	}
 };
 ```
 
 <br>
 
-Note that the event function has access to the class itself, so any internal parameters are available for use if needed.
+These functions cover the following needs:
+
+- `onRequestClose`: lets authors process this function, and if an "errror" is present, throw one to prevent the dialog from closing. Requires the `requestClose` attribute on a close control to trigger; similar to the `closeRequest` method for native `<dialog>` elements.
+- `onRequestCloseError`: if an `onRequestClose` fn throws an error, authors can use this function to respond to that error.
+- `dialogOpened`: fires after a dialog has opened, allowing additional behaviors to be added.
+- `dialogClosed`: fires after a dialog has been closed, allowing additional behaviors to be added.
+- `events`: a generic function that authors can use to add additional events to the dialog (event listeners, etc…). This has access to the class itself, so any internal parameters are available for use if needed.
 
 ```javascript
 const eventFn = (module) => {
@@ -88,3 +96,4 @@ If authors wish to animate the opening/closing transitions of the dialog they ma
 # Notes
 - This class handles closing transitions manually at present, assuming that `@starting-style`, `transition-behavior`, and `overlay` will not broadly usable until ~2028–9 (refactor once available).
 - Events tied to children of a dialog are attached to the dialog to avoid DOM mutation issues.
+- once better supported, `onRequestClose` will be transitioned to the `<dialog>`'s `requestClose` method.

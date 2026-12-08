@@ -14,6 +14,8 @@ function setConfiguration(module, params) {
 	module.props.strings.close = 'close' in strings ?
 		strings.close : `[data-dialog-close="${module.id}"]`;
 
+	module.props.strings.requestClose = 'requestClose' in strings ?
+		strings.requestClose : `data-request-close`;
 	module.props.strings.hidden = 'hidden' in strings ?
 		strings.hidden : 'data-hidden';
 
@@ -27,8 +29,13 @@ function setConfiguration(module, params) {
 	module.props.startOpen = 'startOpen' in params ?
 		params.startOpen : false;
 
+
 	const functions = 'functions' in params ? params.functions : {};
 
+	module.functions.onRequestClose = 'onRequestClose' in functions ?
+		functions.onRequestClose : () => {};
+	module.functions.onRequestCloseError = 'onRequestCloseError' in functions ?
+		functions.onRequestCloseError : () => {};
 	module.functions.events = 'events' in functions ?
 		functions.events : null;
 	module.functions.dialogOpened = 'dialogOpened' in functions ?

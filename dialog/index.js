@@ -40,11 +40,14 @@ class Dialog {
 			close: null
 		};
 		this.functions = {
+			onRequestClose: null,
+			onRequestCloseError: null,
 			dialogOpened: null,
 			dialogClosed: null,
 		};
 		this.emitter = null;
 		this.state = {
+			processing: false,
 			returnElement: null,
 			pointerOriginInside: false,
 			cancelable: true,
@@ -69,6 +72,14 @@ class Dialog {
 				console.error(errors);
 			}
 		}
+	}
+
+	setOnRequestClose(callback) {
+		this.functions.onRequestClose = callback;
+	}
+
+	setOnRequestCloseError(callback) {
+		this.functions.onRequestCloseError = callback;
 	}
 }
 
