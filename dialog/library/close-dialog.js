@@ -16,7 +16,7 @@ async function closeDialog(module) {
 	module.state.returnElement = null;
 
 	module.functions.dialogClosed?.();
-	module.emitter?.emit(`dialog/${module.id}:closed`);
+	module.eventTarget?.dispatchEvent(new CustomEvent(`dialog/${module.id}:closed`))
 }
 
 export default closeDialog;

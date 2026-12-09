@@ -16,7 +16,7 @@ import addEvents from './library/add-events.js';
  *
  * @param {boolean} params.isModal - Whether the dialog should behave as a modal or non-modal dialog.
  * @param {boolean} params.startOpen - Should the dialog start opened or not.
- * @param {boolean} [params.emitter] - The event emitter class.
+ * @param {boolean} [params.eventTarget] - The EventTarget interface.
  */
 
 class Dialog {
@@ -45,7 +45,7 @@ class Dialog {
 			dialogOpened: null,
 			dialogClosed: null,
 		};
-		this.emitter = null;
+		this.eventTarget = null;
 		this.state = {
 			processing: false,
 			returnElement: null,

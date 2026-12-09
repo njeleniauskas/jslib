@@ -92,6 +92,13 @@ If authors wish to animate the opening/closing transitions of the dialog they ma
 
 <br>
 
+# Custom Events
+If needed, authors can pass in an `EventTarget` interface to handle custom events.
+
+- `dialog/${module.id}:close`: when dispatched externally, the dialog is closed.
+
+<br>
+
 
 # Notes
 - This class handles closing transitions manually at present, assuming that `@starting-style`, `transition-behavior`, and `overlay` will not broadly usable until ~2028–9 (refactor once available).

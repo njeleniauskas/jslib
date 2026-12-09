@@ -60,7 +60,7 @@ function addEvents(module) {
 
 	module.functions.events?.(module);
 
-	module.emitter?.add(`dialog/${module.id}:close`, () => {
+	module.eventTarget?.addEventListener(`dialog/${module.id}:close`, () => {
 		closeDialog(module);
 	});
 }

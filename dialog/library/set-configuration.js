@@ -43,12 +43,12 @@ function setConfiguration(module, params) {
 	module.functions.dialogClosed = 'dialogClosed' in functions ?
 		functions.dialogClosed : null;
 
-	if (!('id' in params) && 'emitter' in params) {
-		throw new Error('An ID must exist when an emitter is used.');
+	if (!('id' in params) && 'eventTarget' in params) {
+		throw new Error('An ID must exist when an eventTarget is used.');
 	}
 
-	module.emitter = 'emitter' in params ?
-		params.emitter : null;
+	module.eventTarget = 'eventTarget' in params ?
+		params.eventTarget : null;
 }
 
 export default setConfiguration;

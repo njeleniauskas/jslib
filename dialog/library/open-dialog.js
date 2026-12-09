@@ -13,7 +13,7 @@ function openDialog(module, targetElement) {
 	module.state.returnElement = targetElement;
 
 	module.functions.dialogOpened?.();
-	module.emitter?.emit(`dialog/${module.id}:opened`);
+	module.eventTarget?.dispatchEvent(new CustomEvent(`dialog/${module.id}:opened`));
 }
 
 export default openDialog;
