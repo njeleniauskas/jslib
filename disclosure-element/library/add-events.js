@@ -5,9 +5,11 @@ function addEvents(module) {
 		module.nodes.control.setAttribute(module.props.attributes.pressed, String(!pressed));
 		module.nodes.target.setAttribute(module.props.attributes.visibility, String(pressed));
 
-		if (module.emitter) {
-			module.emitter.emit(`disclosure-element/${module.id}:click`, !pressed);
-		}
+		module.eventTarget?.dispatchEvent(new CustomEvent(`disclosure-element/${module.id}:click`, {
+			detail: {
+				pressed: !pressed
+			}
+		}));
 	});
 }
 
