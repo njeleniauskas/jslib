@@ -9,7 +9,7 @@ import parseResponseJSON from './library/parse-response-json.js';
  * The core DataCollection class, containing the reference and live datasets.
  * @param {object} params
  * @param {string | number} params.id - The ID to connect each class together.
- * @param {object} params.emitter - The event emitter.
+ * @param {object} params.eventTarget - The EventTarget interface.
  * @param {object} params.parser - A function to parse a fetch request's json response.
  *
  * @param {object} [params.data] - The arguments needed (and optional) for data collection.
@@ -39,7 +39,7 @@ class DataCollection {
 				presort: null,
 			}
 		};
-		this.emitter = null;
+		this.eventTarget = null;
 		this.parser = null;
 		this.data = {
 			ref: null,
@@ -64,7 +64,7 @@ class DataCollection {
 		this.props = {...this.props, ...data};
 		this.props.args = { ...this.props.args, ...args };
 		this.parser = 'parser' in params ? params.parser : parseResponseJSON;
-		this.emitter = props.emitter;
+		this.eventTarget = props.eventTarget;
 		this.id = props.id;
 	}
 
@@ -79,7 +79,11 @@ class DataCollection {
 			this.data.ref = await collectData(this, args);
 			//shallow copy (prevents ref mutation errors)
 			this.data.live = this.data.ref.slice();
-			this.emitter.emit('connect-data-collection', this);
+			this.eventTarget.dispatchEvent(new CustomEvent(`data-collection/${this.id}:connect-data-collection`, {
+				detail: {
+					dataCollection: this
+				}
+			}));
 
 			return this.data.live;
 		} catch (errors) {

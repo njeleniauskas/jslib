@@ -1,7 +1,7 @@
 import getPresenterNodes from './library/get-presenter-nodes.js';
 import validateConfig from './library/validate-config.js';
 import updateState from './library/update-state.js';
-import addEmitterEvents from './library/add-emitter-events.js';
+import addCustomEvents from './library/add-custom-events.js';
 
 /**
  * A class handling the presentation-branch of a live data collection.
@@ -16,10 +16,14 @@ import addEmitterEvents from './library/add-emitter-events.js';
  *
  * @param {object} [params.messages]
  * @param {function} [params.messages.empty] - The anon function that calls the template to use when items are empty.
- * @param {function} [params.messages.showing] - The anon function that calls the tempalte to use when at least 1 item exists.
+ * @param {function} [params.messages.showing] - The anon function that calls the template to use when at least 1 item exists.
+ *
+ * @param {'always' | 'onEmpty'} [params.messageBehavior] - Whether the message element should always display, or only when there are no results.
  */
 
 class DataCollectionPresenter {
+	#processOrder = 2;
+
 	constructor(params) {
 		this.id = null;
 		this.props = {
@@ -36,7 +40,7 @@ class DataCollectionPresenter {
 			empty: null,
 			showing: null,
 		};
-		this.emitter = null;
+		this.eventTarget = null;
 		this.liveRegionManager = null;
 		this.data = null;
 		this.nodes = {};
@@ -69,10 +73,10 @@ class DataCollectionPresenter {
 	}
 
 	#setConfiguration(params) {
-		const {emitter, id, ...args} = params;
+		const {eventTarget, id, ...args} = params;
 		this.props = {...this.props, ...args};
-		this.emitter = params.emitter;
 		this.id = params.id;
+		this.eventTarget = params.eventTarget;
 
 		const messages = params.messages ?? {};
 
@@ -82,6 +86,9 @@ class DataCollectionPresenter {
 		this.messages.showing = 'showing' in  messages ?
 			messages.showing
 			: (presenter) => `Showing ${presenter.state.displaySize} ${presenter.props.name}.`
+
+		this.props.messageBehavior = 'messageBehavior' in params ?
+			params.messageBehavior : 'always';
 
 		if ('liveRegionManager' in params) {
 			this.liveRegionManager = params.liveRegionManager;
@@ -93,8 +100,12 @@ class DataCollectionPresenter {
 		const props = {...this.props, id: this.id};
 
 		this.nodes = getPresenterNodes(props);
-		addEmitterEvents(this);
+		addCustomEvents(this);
 		updateState(this, {'display': templateKeys[0]});
+	}
+
+	getProcessOrder() {
+		return this.#processOrder;
 	}
 }
 

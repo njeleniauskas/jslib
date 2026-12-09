@@ -27,7 +27,7 @@ At minimum, HTML for the container and live region must be present. The collecti
 <br>
 
 ## Module Arguments
-The module requires a few more arguments beyond the emitter, including a unique id, node attributes, and at least one display template:
+The module requires a few more arguments beyond the EventTarget interface, including a unique id, node attributes, and at least one display template:
 
 <br>
 
@@ -43,17 +43,22 @@ const presenterArgs = {
 	templates: {
 		'{display}': template,
 	},
-	emitter: emitter,
+	eventTarget: eventTarget,
 	messages: {
 		empty: () => `No matches found.`,
 		showing: () => `Showing {num} {objects}`
-	}
+	},
+	messageBehavior: 'onEmpty'
 };
 ```
 
 <br>
 
-One specific behavior with arguments are with messages. Custom messages can be passed for when a list is empty (`empty`) or has items (`showing`), and these can be strings or template literals wrapped in an anonymous function (`() =>`). This setup is used so that a template literal uses internal properties like `presenter.props.name` and `presenter.state.displaySize` it will not throw an error. An example of this is ``empty: () => `Showing ${presenter.state.displaySize} ${presenter.props.name}.` ``.
+Two specific behaviors with arguments are with messages also exist. First, custom messages can be passed for when a list is empty (`empty`) or has items (`showing`), and these can be strings or template literals wrapped in an anonymous function (`() =>`). This setup is used so that a template literal uses internal properties like `presenter.props.name` and `presenter.state.displaySize` it will not throw an error. An example of this is ``empty: () => `Showing ${presenter.state.displaySize} ${presenter.props.name}.` ``.
+
+<br>
+
+Second, messages can be controlled by the `messageBehavior` property. When set to `always`, the message will always display (also the default). However, if `onEmpty` is passed, messages will only be shown when there are no items.
 
 <br>
 
@@ -106,11 +111,11 @@ Note that the last two arguments are only useful when the pagination module is i
 
 
 # Behavior and Usage
-## Emitter Events for Processing
-Beyond the essential conection/update events that the emitter captures, additional state events exist as well if authors want to add behavior for these stages:
+## Custom Events for Processing
+Beyond the essential conection/update events that the EventTarget interface handles, additional state events exist as well if authors want to add behavior for these stages:
 
-- `render-collection-start`: fires when `renderCollection()` begins
-- `render-collection-end`: fires when `renderCollection()` ends
+- `data-collection/{id}:render-collection-start`: fires when `renderCollection()` begins
+- `data-collection/{id}:render-collection-end`: fires when `renderCollection()` ends
 
 <br>
 

@@ -3,20 +3,20 @@ The `DataCollectionFilter` class handles the live filtering of the collection. I
 
 <br>
 
-The basic configuration of the filter module is very simple as it only needs an ID and an emitter to function:
+The basic configuration of the filter module is very simple as it only needs an ID and an eventTarget interface to function:
 
 <br>
 
 ```javascript
 const filterArgs = {
 	id: 'fruits',
-	emitter: emitter
+	eventTarget: eventTarget
 }
 ```
 
 <br>
 
-In addition to the emitter, the overall filter class can be given two additional arguments:
+In addition to the eventTarget, the overall filter class can be given two additional arguments:
 
 <br>
 
@@ -33,12 +33,12 @@ In addition to the emitter, the overall filter class can be given two additional
 
 # Behavior and Usage
 ## The FilterGroup Component
-In order to have an effect on the collection, this class relies on `FilterGroup` components to pass in their state (via emitter) to function. See the filter group module for information on how to set up fitler groups.
+In order to have an effect on the collection, this class relies on `FilterGroup` components to pass in their state (via custom events) to function. See the filter group module for information on how to set up fitler groups.
 
 <br>
 
 ## Getting a FilterGroup State
-On first setup, the filter module needs to collect the current state of the filters in the DOM. This is done by two class methods: `getGroupedFilterKeys()` and `getFilterGroups()`. These two methods need to be called after the dataset has been fetched and is ready as they will trigger a `emitter.emit('{id}:process-collection')` event. To prevent errors, these methods should be called within the returned promise of the `DataColletion.getCollection()` method:
+On first setup, the filter module needs to collect the current state of the filters in the DOM. This is done by two class methods: `getGroupedFilterKeys()` and `getFilterGroups()`. These two methods need to be called after the dataset has been fetched and is ready as they will trigger a custom `data-collection/{id}:process-collection` event. To prevent errors, these methods should be called within the returned promise of the `DataColletion.getCollection()` method:
 
 <br>
 

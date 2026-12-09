@@ -9,7 +9,7 @@ import validPropertyValue from '../../../common/utilities/valid-property-value.j
  * @param {string} params.attributes.collection - The collection element containing items.
  * @param {string} params.attributes.liveRegion - The live-region element for assistive messaging.
  * @param {object} params.templates - The rendering template(s) for collection and items.
- * @param {object} params.emitter - The event emitter communicating reactive events.
+ * @param {object} params.eventTarget - The EventTarget interface for reactive events.
  */
 
 function validateConfig(params) {
@@ -53,8 +53,8 @@ function validateConfig(params) {
 	}
 
 
-	if (!validPropertyValue(params, 'emitter')) {
-		errors.push(new Error('An EventEmitter is required.'));
+	if (!validPropertyValue(params, 'eventTarget')) {
+		errors.push(new Error('An EventTarget interface is required.'));
 	}
 
 

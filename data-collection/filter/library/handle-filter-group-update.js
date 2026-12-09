@@ -18,7 +18,7 @@ function handleFilterGroupUpdate(module, filterGroup) {
 
 	if (module.state.ready) {
 		if (module.state.filtered || !module.state.filtered && (module.data.ref.length !== module.data.live.length)) {
-			module.emitter.emit(`${module.id}:process-collection`);
+			module.eventTarget.dispatchEvent(new CustomEvent(`data-collection/${module.id}:process-collection`));
 		}
 	}
 }

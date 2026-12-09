@@ -17,7 +17,7 @@ While a the feature can be set up in a few different ways, the basic requirement
 
 - Including the `DataCollection` class.
 - Including the `DataCollectionPresenter` class.
-- Including the `EventEmitter` class to handle reactive events.
+- Including an `EventTarget` interface to handle reactive/custom events.
 
 An example of a data collection that includes the filter and presentation modules is as follows. Note that setup occurs in two stages: instantiation, and updating classes after the dataset is available:
 
@@ -25,7 +25,6 @@ An example of a data collection that includes the filter and presentation module
 
 ```javascript
 //import modules
-import EventEmitter from '../common/event-emitter/index.min.js';
 import FilterGroup from '../filter-group/index.min.js';
 import DataCollection from  '../data-collection/collection/index.min.js';
 import DataCollectionFilter from '../data-collection/filter/index.min.js';
@@ -33,20 +32,20 @@ import DataCollectionPresenter from '../data-collection/presenter/index.min.js';
 
 
 //instantiate classes
-const emitter = new EventEmitter();
+const eventTarget = new EventTarget();
 
 const collectionArgs = {
 	id: 'fruits',
 	name: 'Fruits',
 	filepath: './test-data.json',
-	emitter: emitter
+	eventTarget
 };
 
 const collection = new DataCollection(collectionArgs);
 
 const filterArgs = {
 	id: 'fruits',
-	emitter: emitter
+	eventTarget
 };
 
 const filterModule = new DataCollectionFilter(filterArgs);
@@ -61,7 +60,7 @@ const presenterArgs = {
 	templates: {
 		'list': template,
 	},
-	emitter: emitter
+	eventTarget
 };
 
 const presenterModule = new DataCollectionPresenter(presenterArgs);
@@ -77,7 +76,7 @@ collection.getCollection()
 
 <br>
 
-With the overall setup, there are three important notes to be made. First, each collection needs to share a unique ID so that processing can be bundled around that collection. Second, the `EventEmitter` must be instantiated before everything else. And finally, authors only need to explicitly run the `emitter.emit('{id}:process-collection')` event if the collection is not first rendered server-side.
+With the overall setup, there are three important notes to be made. First, each collection needs to share a unique ID so that processing can be bundled around that collection. Second, the `EventTarget` must be instantiated before everything else. And finally, authors only need to explicitly dispatch the `data-collection/{id}:process-collection` event if the collection is not first rendered server-side.
 
 See each module for additional details on how each can be configured.
 

@@ -23,7 +23,11 @@ function processFilter(module) {
 		module.data.live.push(...module.data.ref);
 	}
 
-	module.emitter.emit('update-presenter-state', { displaySize: module.data.live.length });
+	module.eventTarget.dispatchEvent(new CustomEvent(`data-collection/${module.id}:update-presener-state`, {
+		detail: {
+			displaySize: module.data.live.length
+		}
+	}));
 }
 
 export default processFilter;

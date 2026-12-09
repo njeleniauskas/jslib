@@ -2,12 +2,12 @@ import createNewFragment from './create-new-fragment.js';
 
 /**
  *
- * @param {object} params.presenter - The presenter class (passed due to emitter usage).
+ * @param {object} params.presenter - The presenter class.
  * @param {object} params.params - Parameters passed to this function (not needed/?)
  */
 
 function renderCollection(presenter) {
-	presenter.emitter.emit('render-collection-start');
+	presenter.eventTarget.dispatchEvent(new CustomEvent(`data-collection/${presenter.id}:render-collection-start`));
 
 	const attribute = presenter.props.attributes.collection;
 	const id = presenter.id;
@@ -21,15 +21,16 @@ function renderCollection(presenter) {
 	}
 
 	const args = {
-		'data': presenter.data.live,
-		'display': presenter.state.display,
-		'templates': presenter.props.templates,
-		'startingIndex': presenter.state.startingIndex,
-		'endingIndex': presenter.state.endingIndex,
-		'collectionAttribute': presenter.props.attributes.collection,
-		'messageAttribute': presenter.props.attributes.message,
-		'id': presenter.id,
-		'message': message
+		id: presenter.id,
+		data: presenter.data.live,
+		display: presenter.state.display,
+		templates: presenter.props.templates,
+		startingIndex: presenter.state.startingIndex,
+		endingIndex: presenter.state.endingIndex,
+		collectionAttribute: presenter.props.attributes.collection,
+		messageBehavior: presenter.props.messageBehavior,
+		messageAttribute: presenter.props.attributes.message,
+		message: message
 	};
 
 	newFragment = createNewFragment(args);
@@ -47,9 +48,11 @@ function renderCollection(presenter) {
 		presenter.nodes.liveRegion.innerHTML = message;
 	}
 
-	presenter.emitter.emit('render-collection-end', {
-		displaySize: presenter.state.displaySize
-	});
+	presenter.eventTarget.dispatchEvent(new CustomEvent(`data-collection/${presenter.id}:render-collection-end`, {
+		detail: {
+			displaySize: presenter.state.displaySize
+		}
+	}));
 }
 
 export default renderCollection;

@@ -8,14 +8,14 @@ The basic setup of the collection module is as follows:
 ```javascript
 const collectionArgs = {
 	id: 'fruits',
-	emitter: emitter
+	eventTarget: new EventTarget() //or as an external const
 }
 ```
 
 <br>
 
 
-The only required arguments on instantiation are the `id` and `emitter` args. Every other argument can be omitted, or passed to the `getCollection()` method later on.
+The only required arguments on instantiation are the `id` and `eventTarget` (an `EventTarget` interface). Every other argument can be omitted, or passed to the `getCollection()` method later on.
 
 Additional arguments are as follows:
 

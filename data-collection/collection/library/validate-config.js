@@ -44,8 +44,8 @@ function validateConfig(params) {
 		]);
 	}
 
-	if (!validPropertyValue(params, 'emitter')) {
-		errors.push(new Error('An EventEmitter is required.'));
+	if (!validPropertyValue(params, 'eventTarget')) {
+		errors.push(new Error('An EventTarget interface is required.'));
 	}
 
 

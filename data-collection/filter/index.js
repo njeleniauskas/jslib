@@ -1,23 +1,25 @@
 import validateConfig from './library/validate-config.js';
-import addEmitterEvents from './library/add-emitter-events.js';
+import addCustomEvents from './library/add-custom-events.js';
 
 /**
  * DataCollection filter class.
  * @param {object} params
  * @param {object} params.data - The DataCollection.data object.
- * @param {object} params.emitter - The event emitter tying functionality together.
+ * @param {object} params.eventTarget - The EventTarget interface.
  * @param {number} [params.delay] - The delay window for processing input events (keyup). The defuault is 250ms.
  * @param {boolean} [params.deepFilter] - Whether the filter process is shallow or deep. Deep uses recursion to find any nested property.
  */
 
 class DataCollectionFilter {
+	#processOrder = 0;
+
 	constructor(params) {
 		this.id = null;
 		this.props = {
 			delay: 250,
 			deepFilter: false,
 		};
-		this.emitter = null;
+		this.eventTarget = null;
 		this.data = null;
 		this.state = {
 			filters: {},
@@ -26,6 +28,11 @@ class DataCollectionFilter {
 			ready: false
 		};
 
+		Object.defineProperty(this, 'processOrder', {
+			writable: false
+		});
+		Object.freeze(this.processOrder);
+
 		this.#init(params);
 	}
 
@@ -33,7 +40,7 @@ class DataCollectionFilter {
 		try {
 			validateConfig(params);
 			this.#setConfiguration(params);
-			addEmitterEvents(this);
+			addCustomEvents(this);
 		} catch (errors) {
 			if (errors instanceof AggregateError) {
 				console.error(errors.message)
@@ -48,21 +55,31 @@ class DataCollectionFilter {
 	}
 
 	#setConfiguration(params) {
-		const {emitter, id, ...args} = params;
+		const {eventTarget, id, ...args} = params;
 		this.props = {...this.props, ...args};
-		this.emitter = params.emitter;
+		this.eventTarget = params.eventTarget;
 		this.id = params.id;
 	}
 
+	getProcessOrder() {
+		return this.#processOrder;
+	}
 
-	//public methods
 	getFilterGroups() {
-		this.emitter.emit('get-filter-groups', true);
+		this.eventTarget.dispatchEvent(new CustomEvent('get-filter-groups', {
+			detail: {
+				dataReady: true
+			}
+		}));
 		this.state.ready = true;
 	}
 
 	getGroupedFilterKeys() {
-		this.emitter.emit('get-grouped-filter-keys', true);
+		this.eventTarget.dispatchEvent(new CustomEvent('get-grouped-filter-keys', {
+			detail: {
+				dataReady: true
+			}
+		}));
 	}
 }
 
