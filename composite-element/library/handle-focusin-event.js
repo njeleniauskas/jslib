@@ -27,10 +27,12 @@ function handleFocusinEvent(event, module) {
 	module.state.isInitial = false;
 
 	module.functions.focusStateUpdated?.({ module, event, targetChild });
-	module.emitter?.emit(`${module.name}/${module.id}:focus-state-updated`, {
-		event,
-		targetChild
-	});
+	module.eventTarget?.dispatchEvent(new CustomEvent(`${module.name}/${module.id}:focus-state-updated`, {
+		detail: {
+			event,
+			targetChild
+		}
+	}));
 }
 
 export default handleFocusinEvent;

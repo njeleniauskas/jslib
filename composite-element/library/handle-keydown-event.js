@@ -12,9 +12,11 @@ function handleKeydownEvent(event, module) {
 	const keydownState = {};
 
 	module.functions.keydownStart?.({ event, module, keydownState });
-	module.emitter?.emit(`${module.name}/${module.id}:keydown-start`, {
-		event
-	});
+	module.eventTarget?.dispatchEvent(new CustomEvent(`${module.name}/${module.id}:keydown-start`, {
+		detail: {
+			event
+		}
+	}));
 
 	if (!module.state.allowShiftNavigation) {
 		module.state.keydownStartContext = null;
@@ -40,19 +42,23 @@ function handleKeydownEvent(event, module) {
 		module.state.nodes.focusedChild = module.state.nodes.children[targetIndex];
 
 		module.functions.focusStateUpdated?.({ module, event, targetChild: module.state.nodes.focusedChild });
-		module.emitter?.emit(`${module.name}/${module.id}:focus-state-updated`, {
-			event,
-			targetChild: module.state.nodes.focusedChild
-		});
+		module.eventTarget?.dispatchEvent(new CustomEvent(`${module.name}/${module.id}:focus-state-updated`, {
+			detail: {
+				event,
+				targetChild: module.state.nodes.focusedChild
+			}
+		}));
 	}
 
 	const targetChild = module.state.nodes.focusedChild;
 
 	module.functions.keydownEnd?.({ event, module });
-	module.emitter?.emit(`${module.name}/${module.id}:keydown-end`, {
-		event,
-		targetChild
-	});
+	module.eventTarget?.dispatchEvent(new CustomEvent(`${module.name}/${module.id}:keydown-end`, {
+		detail: {
+			event,
+			targetChild
+		}
+	}));
 
 	module.state.keydownStartContext = null;
 }

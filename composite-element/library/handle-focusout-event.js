@@ -15,9 +15,11 @@ function handleFocusoutEvent(event, module) {
 		resetModule(module);
 
 		module.functions.reset?.({ module, context });
-		module.emitter?.emit(`${module.name}/${module.id}:reset`, {
-			context
-		});
+		module.eventTarget?.dispatchEvent(new CustomEvent(`${module.name}/${module.id}:reset`, {
+			detail: {
+				context
+			}
+		}));
 	}
 }
 

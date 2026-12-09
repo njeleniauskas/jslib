@@ -1,7 +1,7 @@
 function createDataQuery(module, params) {
-	if (module.emitter !== null && 'emitterReadyEvent' in params) {
-		module.emitter.add(params.emitterReadyEvent, (args) => {
-			module.emitter.emit(`${module.name}/${module.id}:query-function-end`)
+	if (module.eventTarget !== null && 'eventTargetReadyEvent' in params) {
+		module.eventTarget.addEventListener(params.eventTargetReadyEvent, (args) => {
+			module.eventTarget.dispatchEvent(new CustomEvent(`${module.name}/${module.id}:query-function-end`))
 		});
 	}
 
@@ -22,7 +22,7 @@ function createDataQuery(module, params) {
 			module.state.dataSrc = module.state.querySrc;
 		}
 
-		if (!('emitterReadyEvent' in params)) module.functions.queryFunctionEnd(event, module);
+		if (!('eventTargetReadyEvent' in params)) module.functions.queryFunctionEnd(event, module);
 	}
 }
 

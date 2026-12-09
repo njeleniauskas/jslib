@@ -42,7 +42,7 @@ class CompositeElement {
 		this.nodes = createNodes();
 		this.state = createState();
 		this.functions = {};
-		this.emitter = null;
+		this.eventTarget = null;
 
 		const attributePrefix = 'attributePrefix' in params ?
 			params.attributePrefix : 'data-ce';
@@ -78,7 +78,7 @@ class CompositeElement {
 		validateNavigationConfig(config);
 		setConfiguration(this, config);
 
-		this.emitter = 'emitter' in params ? params.emitter : null;
+		this.eventTarget = 'eventTarget' in params ? params.eventTarget : null;
 		this.functions = this.sublcass ? {} : getCustomFunctions(this, params);
 	}
 

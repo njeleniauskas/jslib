@@ -9,9 +9,11 @@ import updateFocusState from './update-focus-state.js';
 
 function handlePointerdownEvent(event, module) {
 	module.functions.pointerdownStart?.({ event, module });
-	module.emitter?.emit(`${module.name}/${module.id}:pointerdown-start`, {
-		event
-	});
+	module.eventTarget?.dispatchEvent(new CustomEvent(`${module.name}/${module.id}:pointerdown-start`, {
+		detail: {
+			event
+		}
+	}));
 
 	const childString = `[${module.props.attributes.child}="${module.id}"]`;
 	module.state.nodes.pointerEventChild = event.target.closest(childString);
@@ -40,16 +42,20 @@ function handlePointerdownEvent(event, module) {
 		module.state.nodes.focusedChild = clickedChild;
 
 		module.functions.focusStateUpdated?.({ module, event, targetChild: clickedChild });
-		module.emitter?.emit(`${module.name}/${module.id}:focus-state-updated`, {
-			event,
-			targetChild: clickedChild
-		});
+		module.eventTarget?.dispatchEvent(new CustomEvent(`${module.name}/${module.id}:focus-state-updated`, {
+			detail: {
+				event,
+				targetChild: clickedChild
+			}
+		}));
 	}
 
 	module.functions.pointerdownEnd?.({ event, module });
-	module.emitter?.emit(`${module.name}/${module.id}:pointerdown-end`, {
-		event
-	});
+	module.eventTarget?.dispatchEvent(new CustomEvent(`${module.name}/${module.id}:pointerdown-end`, {
+		detail: {
+			event
+		}
+	}));
 }
 
 export default handlePointerdownEvent;

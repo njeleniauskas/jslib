@@ -112,7 +112,7 @@ const args = {
 	id: 'cb1',
 	functions: {
 		query: {
-			emitterReadyEvent: 'some-external-event-name',
+			eventTargetReadyEvent: 'some-external-event-name',
 			callback: queryFunction
 		}
 	}
@@ -121,7 +121,7 @@ const args = {
 
 <br>
 
-Internally, the custom query function has access to the class module and event (if it exists) when called on the `input` or `compositionend` events. And an `emitterReadyEvent` name can be passed via the query object to have an existing emitter event call the internal `query-function-end` event.
+Internally, the custom query function has access to the class module and event (if it exists) when called on the `input` or `compositionend` events. And an `eventTargetReadyEvent` name can be passed via the query object to have an existing EventTarget event dispatch the internal `query-function-end` event.
 
 <br>
 
@@ -210,7 +210,7 @@ const queryFunction = async (event, module) => {
 
 # Notes
 - For this class to work properly, the component node must be either a context node, or a child of one (with the same 'component' role).
-- In addition to the emitter events for a CompositeElement, one additional one exists for when the query function ends, called `query-function-end`.
+- In addition to the EventTarget events for a CompositeElement, one additional one exists for when the query function ends, called `query-function-end`.
 - The orientation of the context element that contains the component must be the same as the writing direction of the component for context switching to work properly. In other words, an inline text input must have `orientation=horizontal` (required for cross-axis context switching to work properly).
 
 

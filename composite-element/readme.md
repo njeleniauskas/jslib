@@ -103,7 +103,7 @@ A Composite Element is designed to be extended so that it can be used as the cor
 
 <br>
 
-## Intern
+## Internal functions
 First, on `focusin` or `reset`, the index of the target child element can be computed differently if a custom function is supplied. This custom function provides two arguments: the children of the current context, and the target child from a poinderdown event (or null). A sample setup is as follows:
 
 ```javascript
@@ -121,7 +121,7 @@ const args = {
 
 <br>
 
-In addition, there are several optional callback hooks available internally. They exist so that authors can react to events and changes in state. And each callback has a corresponding emitter event (if supplied), if external behaviors are also needed.
+In addition, there are several optional callback hooks available internally. They exist so that authors can react to events and changes in state. And each callback has a corresponding `EventTarget` event name (if supplied), if external behaviors are also needed.
 
 - `pointerdownStart()`: fires at the beginning of the pointerdown event.
 - `pointerdownEnd()`: fires at the end of the pointerdown event.
@@ -133,7 +133,7 @@ In addition, there are several optional callback hooks available internally. The
 
 <br>
 
-Each callback/emitter event provides an object with different data for use:
+Each callback/EventTarget event provides an object with different data for use:
 
 - `pointerdownStart()`: the class `module` and `event` object.
 - `pointerdownEnd()`: the class `module` and `event` object.
@@ -145,15 +145,15 @@ Each callback/emitter event provides an object with different data for use:
 
 <br>
 
-Emitter events differ from these callback functions in three ways:
+EventTarget events differ from these callback functions in three ways:
 
 - Each event follows a template for its full name: `{name}/{id}:{event}`.
 - Event names are written in **kebab-case** instead of camelCase: `pointerdown`, `keydown`, `focus-state-updated`, `focus-target-released`, and `reset`.
-- Emitter events do not pass the class module as an argument.
+- EventTarget events do not pass the class as an argument.
 
 <br>
 
-As an example, the emitter event for `focus-state-updated` might be `tablist/global:focus-state-updated`, depending on the name and id passed.
+As an example, the dispatched event for `focus-state-updated` might be `tablist/global:focus-state-updated`, depending on the name and id passed.
 
 
 <br>

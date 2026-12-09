@@ -45,9 +45,11 @@ function processSelection(module, params) {
 	}
 
 	module.functions.selectionUpdated?.({ module, targetChild });
-	module.emitter?.emit(`${module.name}/${module.id}:selection-updated`, {
-		targetChild
-	});
+	module.eventTarget?.dispatchEvent(new CustomEvent(`${module.name}/${module.id}:selection-updated`, {
+		detail: {
+			targetChild
+		}
+	}));
 }
 
 export default processSelection;

@@ -28,11 +28,9 @@ function addEvents(module) {
 		}
 	);
 
-	if (module.emitter !== null) {
-		module.emitter.add(`${module.name}/${module.id}:query-function-end`, (args) => {
-			processComboboxState(null, module);
-		});
-	}
+	module.eventTarget?.addEventListener(`${module.name}/${module.id}:query-function-end`, () => {
+		processComboboxState(null, module);
+	});
 }
 
 export default addEvents;

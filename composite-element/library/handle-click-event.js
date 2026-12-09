@@ -19,11 +19,13 @@ function handleClickEvent(event, module) {
 	const targetChild = module.state.nodes.pointerEventChild;
 
 	module.functions.focusTargetReleased?.({ module, event, children, targetChild });
-	module.emitter?.emit(`${module.name}/${module.id}:focus-target-released`, {
-		event,
-		children: clonedChildren,
-		targetChild
-	});
+	module.eventTarget?.dispatchEvent(new CustomEvent(`${module.name}/${module.id}:focus-target-released`, {
+		detail: {
+			event,
+			children: clonedChildren,
+			targetChild
+		}
+	}));
 
 	module.state.nodes.pointerEventChild = null;
 	module.state.nodes.pointerEventSiblings = null;
