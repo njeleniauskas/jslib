@@ -20,3 +20,9 @@ emitter.add('new-function-stack', args, 2); //the third function to run
 <br>
 
 When doing so, the added function will run in that index, and allows authors to run a specific order of functions if desired.
+
+
+<br>
+
+# Notes
+- Only use this class if an EventTarget interface does not work for the approach.
