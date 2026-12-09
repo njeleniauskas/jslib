@@ -1,13 +1,13 @@
 import updateFilterState from './update-filter-state.js';
-import broadcastEmitterEvents from './broadcast-emitter-events.js';
+import dispatchCustomEvents from './dispatch-custom-events.js';
 
 /**
- * @param {object} params 
+ * @param {object} params
  * @param {object} params.props
- * @param {array} params.nodes 
+ * @param {array} params.nodes
  * @param {object} params.targetNode
- * @param {object} params.state 
- * @param {object} params.emitter 
+ * @param {object} params.state
+ * @param {object} params.eventTarget
  */
 
 //only a <select> select event, and single control filter-groups.
@@ -31,11 +31,11 @@ function handleComparisonEvent(params) {
 			updateFilterState(params.state, args);
 
 			if (params.state.active) {
-				broadcastEmitterEvents({
-					emitter: params.emitter,
+				dispatchCustomEvents({
+					eventTarget: params.eventTarget,
 					props: params.props,
-					component: params.nodes.group,
 					state: params.state,
+					// component: params.nodes.group,
 				});
 			}
 		}

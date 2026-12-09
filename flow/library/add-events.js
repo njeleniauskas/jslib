@@ -17,7 +17,12 @@ function addEvents(module) {
 			const targetStep = getNextStep(1, module);
 
 			updateStep(targetStep, module);
-			module.emitter?.emit(`flow/${module.id}:next`, targetStep.name);
+
+			module.eventTarget?.dispatchEvent(new CustomEvent(`flow/${module.id}:next`, {
+				detail: {
+					name: targetStep.name
+				}
+			}));
 
 			const child = getFocusableElement(0, module.state.step.container, module.props.strings.focusable);
 
@@ -43,22 +48,25 @@ function addEvents(module) {
 
 			child.focus();
 
-			module.emitter?.emit(`flow/${module.id}:back`, targetStep.name);
-			return;
+			module.eventTarget.dispatchEvent(new CustomEvent(`flow/${module.id}:back`, {
+				detail: {
+					name: targetStep.name
+				}
+			}));
 		}
 	});
 
-	module.emitter?.add(`flow/${module.id}:can-update`, (value) => {
-		module.state.canUpdate = value;
+	module.eventTarget?.addEventListener(`flow/${module.id}:can-update`, ({detail}) => {
+		module.state.canUpdate = detail.canUpdate;
 	});
 
-	module.emitter?.add(`flow/${module.id}:change-step`, (targetID) => {
-		const targetStep = module.steps[targetID];
+	module.eventTarget?.addEventListener(`flow/${module.id}:change-step`, ({detail}) => {
+		const targetStep = module.steps[detail.targetID];
 
 		updateStep(targetStep, module);
 	});
 
-	module.emitter?.add(`flow/${module.id}:reset`, () => {
+	module.eventTarget?.addEventListener(`flow/${module.id}:reset`, () => {
 		module.resetFlow();
 	});
 }

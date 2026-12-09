@@ -4,11 +4,11 @@ import updateSingleSelection from '../../common/group-selection/update-single-se
 import updateViewState from './update-view-state.js';
 
 function addEvents(module) {
-	module.emitter?.add(`${module.name}/${module.id}:get-views`, () => {
+	module.eventTarget?.addEventListener(`${module.name}/${module.id}:get-views`, () => {
 		addNodes(module);
 	});
 
-	module.emitter?.add(`${module.name}/${module.id}:process-selection`, (targetIndex) => {
+	module.eventTarget?.addEventListener(`${module.name}/${module.id}:process-selection`, ({detail}) => {
 		if (module.state.nodes.children === null) {
 			module.processNavigationContext('initial', {
 				contexts: module.nodes.contexts,
@@ -16,16 +16,16 @@ function addEvents(module) {
 			});
 		}
 
-		const targetChild = module.state.nodes.children[targetIndex];
+		const targetChild = module.state.nodes.children[detail.targetIndex];
 
 		processSelection({ module, targetChild });
 	});
 
-	module.emitter?.add(`${module.name}/${module.id}:update-controls`, (targetID) => {
+	module.eventTarget?.addEventListener(`${module.name}/${module.id}:update-controls`, ({detail}) => {
 		module.nodes.contexts.forEach((context) => {
 			const children = [...context.querySelectorAll(`[${module.props.attributes.child}="${module.id}"]`)];
 
-			const targetChild = children.find((child) => child.getAttribute(module.props.attributes.controlID) === targetID);
+			const targetChild = children.find((child) => child.getAttribute(module.props.attributes.controlID) === detail.targetID);
 
 			updateSingleSelection(children, {
 				'targetNode': targetChild,
@@ -35,8 +35,8 @@ function addEvents(module) {
 		});
 	});
 
-	module.emitter?.add(`${module.name}/${module.id}:update-views`, (targetID) => {
-		updateViewState(module, targetID);
+	module.eventTarget?.addEventListener(`${module.name}/${module.id}:update-views`, ({detail}) => {
+		updateViewState(module, detail.targetID);
 	});
 }
 

@@ -24,7 +24,7 @@ function setConfiguration(module, params) {
 		throw new Error(`A flow must have at least 2 steps. ${length} given.`);
 	}
 
-	module.emitter = 'emitter' in params ? params.emitter : null;
+	module.eventTarget = 'eventTarget' in params ? params.eventTarget : null;
 }
 
 export default setConfiguration;

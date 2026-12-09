@@ -17,7 +17,7 @@ import updateStep from './library/update-step.js';
  * @param {string} [params.container] - The flow-containing element.
  *
  * @param {object} params.steps - Each step in the flow.
- * @param {object} [params.emitter] - The event emitter (if needed).
+ * @param {object} [params.eventTarget] - The EventTarget interface (if needed).
  */
 
 class Flow {
@@ -40,7 +40,7 @@ class Flow {
 			step: null,
 			body: {}
 		};
-		this.emitter = null;
+		this.eventTarget = null;
 
 		this.#init(params);
 	}

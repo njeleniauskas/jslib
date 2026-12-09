@@ -58,7 +58,7 @@ The HTML setup is also simple to implement, only adding a few extra attributes t
 A few additions that authors may wish to include are as follows:
 
 - Additional attributes can be passed, which include: `viewNode`, `controlID`, `viewID`, `selected`, and `display`. Note that `controlID` and `viewID` need the exact same value to link together.
-- A shared `EventEmitter` can be used by passing it as an argument. This is required for using emitter events.
+- A shared `EventTarget` interface can be used by passing it as an argument. This is required for using these events.
 
 <br>
 
@@ -71,7 +71,7 @@ const args = {
 		selected: 'aria-selected',
 		display: 'aria-hidden'
 	},
-	emitter: EventEmitter
+	eventTarget: eventTarget
 };
 ```
 
@@ -83,18 +83,22 @@ Note that for attribute args, `data-` or `aria-` attributes can be supplied. And
 
 
 # Additional events or hooks
-It may be useful to respond to selection changes in this component. And like the CompositElement, authors can leverage a callback hook or emitter event to add additional behaviors. If a callback hook is used, it should be passed as `functions.selectionUpdated`. The emitter event is `${module.name}/${module.id}:selection-updated` and passes the `targedChild` that was just selected.
+It may be useful to respond to selection changes in this component. And like the CompositElement, authors can leverage a callback hook or EventTarget event to add additional behaviors. If a callback hook is used, it should be passed as `functions.selectionUpdated`. The EventTarget event is `${module.name}/${module.id}:selection-updated` and passes the `targedChild` that was just selected.
 
 <br>
 
-In addition, there are two additional emitter events that can be used. First when view nodes are dynamically added to the DOM, authors can use the `${module.name}/${module.id}:get-views` emitter event to collect these nodes after initilization.
+In addition, there are two additional EventTarget events that can be used. First when view nodes are dynamically added to the DOM, authors can use the `${module.name}/${module.id}:get-views` EventTarget event to collect these nodes after initilization.
 
 <br>
 
 Second, it may be necessary to update the component's selections outside of the component. If so, authors can use the `update-controls` event to accomplish this, and pass the `targetID` to the function.
 
 ```javascript
-emitter.emit(`${module.name}/${module.id}:update-controls`, targetID);
+eventTarget.dispatchEvent(new CustomEvent(`${module.name}/${module.id}:update-controls`, {
+	detail: {
+		targetID
+	}
+}));
 ```
 
 <br>

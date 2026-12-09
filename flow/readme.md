@@ -185,12 +185,12 @@ In addition to the `id` and `steps` arguments, authors can pass in other args to
 
 <br>
 
-## Event Emitter use
-In certain circumstances, it may be necessary to include an `EventEmitter` to the class so that external interactions can manipulate the `Flow` in different ways, or respond to its effects.
+## EventTarget use
+In certain circumstances, it may be necessary to include an `EventTarget` interface to the class so that external interactions can manipulate the `Flow` in different ways, or respond to its effects.
 
 <br>
 
-When actions for back and next buttons are included, an emitter will also emit events when those functions complete. They are either `flow/${module.id}:back` or `flow/${module.id}:next`. Each of these functions will pass the name of the target step as an argument.
+When actions for back and next buttons are included, an `EventTarget` will also dispatch events when those functions complete. They are either `flow/${module.id}:back` or `flow/${module.id}:next`. Each of these functions will pass the name of the target step as an argument.
 
 <br>
 

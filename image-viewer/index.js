@@ -70,7 +70,7 @@ class ImageViewer {
 			currentIndex: 0,
 			pointerDistance: {},
 		};
-		this.emitter = null;
+		this.eventTarget = null;
 
 		this.#init(params);
 	}

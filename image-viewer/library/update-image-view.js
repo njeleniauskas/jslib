@@ -18,10 +18,12 @@ function updateImageView(item, module) {
 	updateFunction[module.props.display](item, module);
 	module.state.currentIndex = item.index;
 
-	module.emitter?.emit(`image-viewer/${module.id}:view-updated`, {
-		src: item.src,
-		index: item.index,
-	});
+	module.eventTarget?.dispatchEvent(new CustomEvent(`image-viewer/${module.id}:view-updated`, {
+		detail: {
+			src: item.src,
+			index: item.index,
+		}
+	}));
 }
 
 export default updateImageView;

@@ -12,17 +12,17 @@ import handleToggleEvent from './handle-toggle-event.js';
 function addInterfaceEvents(module) {
 	const nonInputKeys = ['Escape', 'Tab', 'ArrowRight', 'ArrowLeft', 'Home', 'End', 'PageUp', 'PageDown', 'Control', 'Alt', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12', 'ScrollLock', 'PrintScreen', 'Pause', 'CapsLock'];
 	const args = {
-		'props': module.props,
-		'nodes': module.nodes,
-		'state': module.state,
-		'emitter': module.emitter
+		props: module.props,
+		nodes: module.nodes,
+		state: module.state,
+		eventTarget: module.eventTarget
 	};
 
 	module.nodes.control.forEach((node) => {
 		if (module.props.type === 'binary') {
 			node.addEventListener('click', (event) => {
 				args.targetNode = node;
-				
+
 				handleBinaryEvent(args);
 			});
 		}
@@ -31,7 +31,7 @@ function addInterfaceEvents(module) {
 			node.addEventListener('keyup', debounce((event) => {
 				if (!nonInputKeys.some(key => key === event.key)) {
 					args.targetNode = event.target;
-					
+
 					handleInputEvent(args);
 				}
 			}, module.props.delay));
@@ -49,7 +49,7 @@ function addInterfaceEvents(module) {
 	if ('toggle' in module.nodes) {
 		module.nodes.toggle.addEventListener('click', (event) => {
 			args.targetNode = event.target;
-			
+
 			handleToggleEvent(args);
 		});
 	}

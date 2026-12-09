@@ -96,11 +96,15 @@ const args = {
 
 <br>
 
-Second, if an event emitter is used, authors can also use this event to toggle the update gate:
+Second, if an event EventTarget interface is used, authors can also use this event to toggle the update gate:
 
 
 ```javascript
-emitter.emit(`image-viewer/set1:can-update`, { canUpdate: true });
+eventTarget.dispatchEvent(new CustomEvent(`image-viewer/set1:can-update`, {
+	detail: {
+		canUpdate: true
+	}
+}));
 ```
 
 <br>

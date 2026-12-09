@@ -10,7 +10,7 @@ A `FilterGroup` is a class managing a single FilterGroup component. Setup is fai
 
 - An HTML component in the DOM.
 - A `<script type="module">` at the end of the document containing the necessary module import and code.
-- An event emitter to pass to the FilterGroup class.
+- An EventTarget interface to pass to the FilterGroup class.
 
 <br>
 
@@ -35,7 +35,7 @@ const args = {
 	indicators: {
 		selected: 'aria-selected',
 	},
-	emitter: emitter,
+	eventTarget,
 };
 ```
 
@@ -53,7 +53,7 @@ const args = {
 	indicators: {
 		selected: 'aria-selected',
 	},
-	emitter: emitter,
+	eventTarget,
 };
 ```
 
@@ -68,7 +68,7 @@ const args = {
 		control: `data-{control}`,
 		method: `data-{method}`,
 	},
-	emitter: emitter,
+	eventTarget,
 };
 ```
 
@@ -224,7 +224,7 @@ While this class allows for a number of configurations, there are a few notes au
 
 <br>
 
-- An EventEmitter class is required to run properly.
+- An EventTarget interface is required to run properly.
 - Binary controls can have multiple, space-separated values, in case a control with multiple options is desired.
 - Only single selection is allowed for `type:input`.
 - If using a toggle control, an attribute is required for statedness.

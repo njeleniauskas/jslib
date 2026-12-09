@@ -10,7 +10,7 @@ class LandmarkNavigator {
 		this.attribute = null;
 		this.lastIndex = null;
 		this.state = {};
-		this.emitter = null;
+		this.eventTarget = null;
 
 		this.#init(params);
 	}
@@ -22,7 +22,7 @@ class LandmarkNavigator {
 		this.attribute = 'attribute' in args ? args.attribute : '[data-landmark]';
 		this.nodes = [...document.querySelectorAll(this.attribute)];
 		this.lastIndex = this.nodes.length - 1;
-		this.emitter = 'emitter' in args ? args.emitter : null;
+		this.eventTarget = 'eventTarget' in args ? args.eventTarget : null;
 
 		this.#addEvents();
 	}
@@ -40,7 +40,7 @@ class LandmarkNavigator {
 			});
 		});
 
-		this.emitter?.add('landmark-navigator:update-nodes', () => {
+		this.eventTarget?.addEventListener('landmark-navigator:update-nodes', () => {
 			this.nodes = [...document.querySelectorAll(this.attribute)];
 			this.lastIndex = this.nodes.length - 1;
 		});

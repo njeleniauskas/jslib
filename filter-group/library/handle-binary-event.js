@@ -5,16 +5,16 @@ import toggleResetNode from '../../common/group-selection/toggle-reset-node.js';
 
 import updateFilterState from './update-filter-state.js';
 import getResetNodeConditions from './get-reset-node-conditions.js';
-import broadcastEmitterEvents from './broadcast-emitter-events.js';
+import dispatchCustomEvents from './dispatch-custom-events.js';
 
 /**
- * 
- * @param {object} params 
+ *
+ * @param {object} params
  * @param {object} params.props
- * @param {array} params.nodes 
+ * @param {array} params.nodes
  * @param {object} params.targetNode
- * @param {object} params.state 
- * @param {object} params.emitter 
+ * @param {object} params.state
+ * @param {object} params.eventTarget
  */
 
 function handleBinaryEvent(params) {
@@ -36,7 +36,7 @@ function handleBinaryEvent(params) {
 
 	if (params.props.multiSelection) {
 		args.resetAttribute = params.props.attributes.reset;
-		
+
 		update = true;
 		updateFunction = updateMultipleSelection;
 	}
@@ -73,11 +73,11 @@ function handleBinaryEvent(params) {
 		}
 
 		if (params.state.active) {
-			broadcastEmitterEvents({
-				emitter: params.emitter,
+			dispatchCustomEvents({
+				eventTarget: params.eventTarget,
 				props: params.props,
-				component: params.nodes.group,
 				state: params.state,
+				// component: params.nodes.group,
 			});
 		}
 	}

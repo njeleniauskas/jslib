@@ -44,8 +44,8 @@ function setConfiguration(module, params) {
 	module.functions.canUpdate = 'canUpdate' in functions ?
 		functions.canUpdate : null;
 
-	module.emitter = 'emitter' in params ?
-		params.emitter : null;
+	module.eventTarget = 'eventTarget' in params ?
+		params.eventTarget : null;
 }
 
 export default setConfiguration;

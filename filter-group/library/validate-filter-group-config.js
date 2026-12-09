@@ -8,7 +8,7 @@ import validStateAttribute from '../../common/utilities/valid-state-attribute.js
  * @param {string} params.attributes.group
  * @param {string} params.attributes.control
  * @param {string} params.type
- * @param {object} params.emitter
+ * @param {object} params.eventTarget
  */
 
 function validateFilterGroupConfig(params) {
@@ -46,8 +46,8 @@ function validateFilterGroupConfig(params) {
 	}
 
 
-	if (!validPropertyValue(params, 'emitter')) {
-		errors.push(new Error('args.emitter is required.'));
+	if (!validPropertyValue(params, 'eventTarget')) {
+		errors.push(new Error('args.eventTarget is required.'));
 	}
 
 

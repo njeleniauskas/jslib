@@ -3,7 +3,7 @@ import validPropertyValue from '../common/utilities/valid-property-value.js';
 import validateFilterGroupConfig from './library/validate-filter-group-config.js';
 import getNodes from './library/get-nodes.js';
 import addInterfaceEvents from './library/add-interface-events.js';
-import addEmitterEvents from './library/add-emitter-events.js';
+import addCustomEvents from './library/add-custom-events.js';
 import updateFilterState from './library/update-filter-state.js';
 import getToggleNodeState from './library/get-toggle-node-state.js';
 
@@ -22,7 +22,7 @@ import getToggleNodeState from './library/get-toggle-node-state.js';
  *
  * @param {object} [params.indicators] - Strings inditacting the attribute or class states needed.
  * @param {string} [params.indicators.selected] - The selected-state attribute (must be accessible).
- * @param {string} [params.indicators.toggled] - The state attribute for the toggle control (must be accessible).
+ * @param {string} [params.indicators.toggle] - The state attribute for the toggle control (must be accessible).
  * @param {string} [params.indicators.resetVisible] - The class triggering visibility on the reset node.
  * @param {string} [params.indicators.resetHidden] - The class triggering hiding on the reset node.
 
@@ -33,7 +33,7 @@ import getToggleNodeState from './library/get-toggle-node-state.js';
  * @param {boolean} [params.resetTiming] - A custom timing window to toggle the flagging of the reset visibility indicator.
  * @param {boolean} [params.delay] - The delay window for the keyup event on input elements.
  * @param {boolean} [params.toggleResetsFilter] - Toggle function will also reset the filter group.
- * @param {object} params.emitter - The event emitter (communication with other classes/components).
+ * @param {object} params.eventTarget - The EventTarget interface.
  */
 
 class FilterGroup {
@@ -63,7 +63,7 @@ class FilterGroup {
 			toggleResetsFilter: false,
 		};
 		this.nodes = {};
-		this.emitter = {};
+		this.eventTarget = {};
 		this.state = {
 			active: true,
 			filter: {},
@@ -91,10 +91,10 @@ class FilterGroup {
 	}
 
 	#setConfiguration(params) {
-		const {emitter, ...props} = params;
+		const {eventTarget, ...props} = params;
 
 		this.props = {...this.props, ...props};
-		this.emitter = params.emitter;
+		this.eventTarget = params.eventTarget;
 
 		if (this.props.type === 'input') {
 			this.props.multiSelection = false;
@@ -108,24 +108,24 @@ class FilterGroup {
 		this.props.group = this.nodes.group.getAttribute(this.props.attributes.group);
 		this.props.id = this.props.group;
 
-		addEmitterEvents(this);
+		addCustomEvents(this);
 
 		if (validPropertyValue(this.props.attributes, 'toggle')) {
 			this.state.active = getToggleNodeState({
-				'toggleByValue': this.props.toggleByValue,
-				'node': this.nodes.toggle,
-				'attribute': this.props.indicators.toggle,
+				toggleByValue: this.props.toggleByValue,
+				node: this.nodes.toggle,
+				attribute: this.props.indicators.toggle,
 			});
 		}
 
 		const args = {
-			'type': this.props.type,
-			'group': this.nodes.group.getAttribute(this.props.attributes.group),
-			'nodes': this.nodes.control,
-			'attributes': this.props.attributes,
-			'indicators': this.props.indicators,
-			'multiSelection': this.props.multiSelection,
-			'selectionByValue': this.props.selectionByValue,
+			type: this.props.type,
+			group: this.nodes.group.getAttribute(this.props.attributes.group),
+			nodes: this.nodes.control,
+			attributes: this.props.attributes,
+			indicators: this.props.indicators,
+			multiSelection: this.props.multiSelection,
+			selectionByValue: this.props.selectionByValue,
 		};
 
 		updateFilterState(this.state, args);

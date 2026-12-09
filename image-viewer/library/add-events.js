@@ -85,11 +85,9 @@ function addEvents(module) {
 		});
 	}
 
-	if (module.emitter !== null) {
-		module.emitter.add(`image-viewer/${module.id}:can-update`, (args) => {
-			updateKeydownGate(module, args);
-		});
-	}
+	module.eventTarget?.addEventListener(`image-viewer/${module.id}:can-update`, ({detail}) => {
+		updateKeydownGate(module, detail);
+	});
 
 	if (module.functions.canUpdate !== null) {
 		module.functions?.canUpdate();

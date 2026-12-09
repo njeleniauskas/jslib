@@ -15,13 +15,9 @@ function initializeConfiguration(module, params) {
 		module.nodes = getNodes(args);
 		module.state = computeScrollState(module);
 
-		if ('emitter' in params) {
-			module.emitter = params.emitter;
-		}
-		
 		if (module.props.config === 'scroll' && 'clearing' in module.nodes) {
 			const observer = initializeObserver(module);
-	
+
 			observer.observe(module.nodes.clearing);
 		}
 	} catch (error) {
