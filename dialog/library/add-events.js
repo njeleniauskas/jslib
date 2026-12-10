@@ -35,6 +35,7 @@ function addEvents(module) {
 				await module.functions.onRequestClose({ signal: controller.signal });
 				closeDialog(module);
 			} catch (error) {
+				if (controller.signal.aborted) return;
 				console.error(error);
 				module.functions.onRequestCloseError()
 			} finally {
