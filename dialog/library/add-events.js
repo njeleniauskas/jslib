@@ -27,6 +27,7 @@ function addEvents(module) {
 		if (!close || !module.nodes.dialog.contains(close)) return;
 
 		if (close.hasAttribute(module.props.strings.requestClose)) {
+			event.preventDefault();
 			if (module.state.requestCloseActive) return;
 
 			module.state.requestCloseActive = true;
