@@ -46,8 +46,9 @@ class Dialog {
 			dialogClosed: null,
 		};
 		this.eventTarget = null;
-		this.abortController = null;
 		this.state = {
+			abortController: null,
+			requestCloseActive: false,
 			returnElement: null,
 			pointerOriginInside: false,
 			cancelable: true,
@@ -80,6 +81,15 @@ class Dialog {
 
 	setOnRequestCloseError(callback) {
 		this.functions.onRequestCloseError = callback;
+	}
+
+	getAbortController() {
+		if (!this.state.abortController
+			|| this.state.abortController.signal.aborted) {
+			this.state.abortController = new AbortController();
+		}
+
+		return this.state.abortController;
 	}
 }
 

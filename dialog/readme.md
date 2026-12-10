@@ -67,7 +67,7 @@ const args = {
 
 These functions cover the following needs:
 
-- `onRequestClose`: lets authors process this function, and if an "errror" is present, throw one to prevent the dialog from closing. Requires the `requestClose` attribute on a close control to trigger; similar to the `closeRequest` method for native `<dialog>` elements. Note that this callback can be aborted as it is passed the AbortController's `signal` property.
+- `onRequestClose`: lets authors process this function, and throw an error or abort the operation if needed. Requires the `requestClose` attribute on a close control to trigger; similar to the `closeRequest` method for native `<dialog>` elements.
 - `onRequestCloseError`: if an `onRequestClose` fn throws an error, authors can use this function to respond to that error.
 - `dialogOpened`: fires after a dialog has opened, allowing additional behaviors to be added.
 - `dialogClosed`: fires after a dialog has been closed, allowing additional behaviors to be added.
@@ -81,6 +81,10 @@ const eventFn = (module) => {
 
 <br>
 
+# Aborting onRequestClose
+If authors need, the `AbortController` used to abort `onRequestClose` can be exposed externally with the `module.getAbortController()` method. This allows syncrhonization with Dialog-specific abort actions with the correct controller (Escape, normal close, click outside).
+
+<br>
 
 # Animations
 If authors wish to animate the opening/closing transitions of the dialog they may do so with CSS. Note that the class will automatically detect the type of transition, and remove class name after that transition/animation ends. A few notes should be made about their behavior:
@@ -103,4 +107,4 @@ If needed, authors can pass in an `EventTarget` interface to handle custom event
 # Notes
 - This class handles closing transitions manually at present, assuming that `@starting-style`, `transition-behavior`, and `overlay` will not broadly usable until ~2028–9 (refactor once available).
 - Events tied to children of a dialog are attached to the dialog to avoid DOM mutation issues.
-- once better supported, `onRequestClose` will be transitioned to the `<dialog>`'s `requestClose` method.
+- once better supported, `onRequestClose` may be transitioned to the `<dialog>`'s `requestClose` method.

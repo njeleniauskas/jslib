@@ -17,7 +17,7 @@ function addEvents(module) {
 		if (!isOutsideElement(event, module.nodes.dialog)) return;
 		if (module.nodes.control.includes(event.target)) return;
 
-		module.abortController?.abort();
+		abortAndClearController(module)
 		closeDialog(module);
 	});
 
@@ -27,22 +27,25 @@ function addEvents(module) {
 		if (!close || !module.nodes.dialog.contains(close)) return;
 
 		if (close.hasAttribute(module.props.strings.requestClose)) {
-			if (module.abortController) return;
-			module.abortController = new AbortController();
-			const controller = module.abortController;
+			if (module.state.requestCloseActive) return;
+
+			module.state.requestCloseActive = true;
+
+			const controller = module.getAbortController();
 
 			try {
-				await module.functions.onRequestClose({ signal: controller.signal });
+				await module.functions.onRequestClose();
 				closeDialog(module);
+				abortAndClearController(module);
 			} catch (error) {
 				if (controller.signal.aborted) return;
 				console.error(error);
 				module.functions.onRequestCloseError()
 			} finally {
-				module.abortController = null;
+				module.state.requestCloseActive = false;
 			}
 		} else {
-			module.abortController?.abort();
+			abortAndClearController(module);
 			closeDialog(module);
 		}
 	});
@@ -52,8 +55,8 @@ function addEvents(module) {
 		if (event.key !== 'Escape') return;
 		event.preventDefault();
 
-		if (module.abortController && !module.abortController.signal.aborted) {
-			module.abortController.abort()
+		if (module.state.abortController && !module.state.abortController.signal.aborted) {
+			abortAndClearController(module)
 		} else {
 			closeDialog(module);
 		}
@@ -63,8 +66,8 @@ function addEvents(module) {
 		if (!module.state.cancelable) return;
 		if (event.cancelable) event.preventDefault();
 
-		if (module.abortController && !module.abortController.signal.aborted) {
-			module.abortController.abort()
+		if (module.state.abortController && !module.state.abortController.signal.aborted) {
+			abortAndClearController(module);
 		} else {
 			closeDialog(module);
 		}
@@ -83,6 +86,11 @@ function addEvents(module) {
 	module.eventTarget?.addEventListener(`dialog/${module.id}:close`, () => {
 		closeDialog(module);
 	});
+}
+
+function abortAndClearController(module) {
+	module.state.abortController?.abort();
+	module.state.abortController = null;
 }
 
 function insideElement(event, rect) {
