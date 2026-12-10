@@ -18,15 +18,16 @@ function addEvents(module) {
 
 			updateStep(targetStep, module);
 
-			module.eventTarget?.dispatchEvent(new CustomEvent(`flow/${module.id}:next`, {
+			const child = getFocusableElement(0, module.state.step.container, module.props.strings.focusable);
+
+			child.focus();
+
+			module.eventTarget?.dispatchEvent(new CustomEvent(`flow/${module.id}:step-next-end`, {
 				detail: {
 					name: targetStep.name
 				}
 			}));
 
-			const child = getFocusableElement(0, module.state.step.container, module.props.strings.focusable);
-
-			child.focus();
 			return;
 		}
 
@@ -48,7 +49,7 @@ function addEvents(module) {
 
 			child.focus();
 
-			module.eventTarget.dispatchEvent(new CustomEvent(`flow/${module.id}:back`, {
+			module.eventTarget.dispatchEvent(new CustomEvent(`flow/${module.id}:step-back-end`, {
 				detail: {
 					name: targetStep.name
 				}

@@ -190,7 +190,7 @@ In certain circumstances, it may be necessary to include an `EventTarget` interf
 
 <br>
 
-When actions for back and next buttons are included, an `EventTarget` will also dispatch events when those functions complete. They are either `flow/${module.id}:back` or `flow/${module.id}:next`. Each of these functions will pass the name of the target step as an argument.
+When actions for back and next buttons are included, an `EventTarget` will also dispatch events when those functions complete. They are either `flow/${module.id}:step-back-end` or `flow/${module.id}:step-next-end`. Each of these functions will pass the name of the target step as an argument.
 
 <br>
 
