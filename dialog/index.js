@@ -46,8 +46,8 @@ class Dialog {
 			dialogClosed: null,
 		};
 		this.eventTarget = null;
+		this.abortController = null;
 		this.state = {
-			processing: false,
 			returnElement: null,
 			pointerOriginInside: false,
 			cancelable: true,

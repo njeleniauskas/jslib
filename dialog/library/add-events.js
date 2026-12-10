@@ -17,6 +17,7 @@ function addEvents(module) {
 		if (!isOutsideElement(event, module.nodes.dialog)) return;
 		if (module.nodes.control.includes(event.target)) return;
 
+		module.abortController?.abort();
 		closeDialog(module);
 	});
 
@@ -24,30 +25,48 @@ function addEvents(module) {
 		const close = event.target.closest(module.props.strings.close);
 
 		if (!close || !module.nodes.dialog.contains(close)) return;
-		if (module.processing) return;
-
-		module.processing = true;
 
 		if (close.hasAttribute(module.props.strings.requestClose)) {
+			if (module.abortController) return;
+			module.abortController = new AbortController();
+			const controller = module.abortController;
+
 			try {
-				await module.functions.onRequestClose();
+				await module.functions.onRequestClose({ signal: controller.signal });
 				closeDialog(module);
 			} catch (error) {
 				console.error(error);
 				module.functions.onRequestCloseError()
+			} finally {
+				module.abortController = null;
 			}
+		} else {
+			module.abortController?.abort();
+			closeDialog(module);
+		}
+	});
+
+	// needed for close animations to trigger correctly
+	module.nodes.dialog.addEventListener('keydown', (event) => {
+		if (event.key !== 'Escape') return;
+		event.preventDefault();
+
+		if (module.abortController && !module.abortController.signal.aborted) {
+			module.abortController.abort()
 		} else {
 			closeDialog(module);
 		}
-
-		module.processing = false;
 	});
 
 	module.nodes.dialog.addEventListener('cancel', (event) => {
 		if (!module.state.cancelable) return;
+		if (event.cancelable) event.preventDefault();
 
-		event.preventDefault();
-		closeDialog(module);
+		if (module.abortController && !module.abortController.signal.aborted) {
+			module.abortController.abort()
+		} else {
+			closeDialog(module);
+		}
 	});
 
 	module.nodes.control.forEach((control) => {

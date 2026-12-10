@@ -67,7 +67,7 @@ const args = {
 
 These functions cover the following needs:
 
-- `onRequestClose`: lets authors process this function, and if an "errror" is present, throw one to prevent the dialog from closing. Requires the `requestClose` attribute on a close control to trigger; similar to the `closeRequest` method for native `<dialog>` elements.
+- `onRequestClose`: lets authors process this function, and if an "errror" is present, throw one to prevent the dialog from closing. Requires the `requestClose` attribute on a close control to trigger; similar to the `closeRequest` method for native `<dialog>` elements. Note that this callback can be aborted as it is passed the AbortController's `signal` property.
 - `onRequestCloseError`: if an `onRequestClose` fn throws an error, authors can use this function to respond to that error.
 - `dialogOpened`: fires after a dialog has opened, allowing additional behaviors to be added.
 - `dialogClosed`: fires after a dialog has been closed, allowing additional behaviors to be added.
