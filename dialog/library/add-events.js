@@ -51,7 +51,7 @@ function addEvents(module) {
 		}
 	});
 
-	// needed for close animations to trigger correctly
+	// needed for animations to trigger (aborted close is not cancellable 2nd time)
 	module.nodes.dialog.addEventListener('keydown', (event) => {
 		if (event.key !== 'Escape') return;
 		event.preventDefault();
