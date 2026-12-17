@@ -10,6 +10,8 @@ import addEvents from './library/add-events.js';
  * @param {string} [params.strings.control] - Identifies control nodes.
  * @param {string} [params.strings.dialog] - Identifies the dialog node.
  * @param {string} [params.strings.close] - Identifies close nodes.
+ * @param {string} [params.strings.controlAttribute] - The attribute identifying a control node.
+ * @param {string} [params.strings.requestClose] - Identifies a close node that initiates a cancellable request.
  * @param {string} [params.strings.hidden] - The data attribue that identifies the dialog as visible or hidden.
  * @param {string} [params.strings.transitionIn] - The class for the opening transition.
  * @param {string} [params.strings.transitionOut] - The class for the closing transition.

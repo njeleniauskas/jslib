@@ -14,6 +14,8 @@ function setConfiguration(module, params) {
 	module.props.strings.close = 'close' in strings ?
 		strings.close : `[data-dialog-close="${module.id}"]`;
 
+	module.props.strings.controlAttribute = 'controlAttribute' in strings ?
+		strings.controlAttribute : 'data-dialog-control';
 	module.props.strings.requestClose = 'requestClose' in strings ?
 		strings.requestClose : `data-request-close`;
 	module.props.strings.hidden = 'hidden' in strings ?

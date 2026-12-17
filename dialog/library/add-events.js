@@ -76,6 +76,7 @@ function addEvents(module) {
 
 	module.nodes.control.forEach((control) => {
 		control.addEventListener('click', () => {
+			if (!control.hasAttribute(module.props.strings.controlAttribute)) return;
 			if (module.nodes.dialog.open) return;
 
 			openDialog(module, control);

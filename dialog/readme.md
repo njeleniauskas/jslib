@@ -31,6 +31,10 @@ const args = {
 
 <br>
 
+The other requirement for a dialog is that a `controlAttribute` must exist on the dialog control element for the dialog to be openable. This attribute defaults to the default `data-dialog-control`, but is evaluated to allow authors to control when a dialog should open from a trigger — for example, if there is a secondary behavior that should be available without disabling the control entirely.
+
+<br>
+
 By default, a dialog will be moded. However, additional arguments may also be included to change the behavior of the dialog, including making it non-modal, starting in the open state, or including transition classes for CSS animations.
 
 <br>
@@ -45,6 +49,11 @@ By default, a dialog will be moded. However, additional arguments may also be in
 * @param {boolean} params.startOpen - Should the dialog start opened or not.
  */
 ```
+
+<br>
+
+# Opening a di opening
+If authors wish, they can prevent a dialog from opening by not including-or-removing the `controlAttribute` on the dialog control element. This gives authors a way to preserve the same focus target, while allowing the functionality of that control to be changed.
 
 <br>
 
@@ -93,7 +102,6 @@ If authors wish to animate the opening/closing transitions of the dialog they ma
 - The `transitionIn` class is added when the dialog starts to open and is removed when the dialog begins to close.
 - The `transitionOut` class is added when the dialog begins to close, and will run for as long as the longest animation on the dialog element.
 
-
 <br>
 
 # Custom Events
@@ -102,7 +110,6 @@ If needed, authors can pass in an `EventTarget` interface to handle custom event
 - `dialog/${module.id}:close`: when dispatched externally, the dialog is closed.
 
 <br>
-
 
 # Notes
 - This class handles closing transitions manually at present, assuming that `@starting-style`, `transition-behavior`, and `overlay` will not broadly usable until ~2028–9 (refactor once available).
