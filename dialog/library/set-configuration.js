@@ -16,6 +16,8 @@ function setConfiguration(module, params) {
 
 	module.props.strings.controlAttribute = 'controlAttribute' in strings ?
 		strings.controlAttribute : 'data-dialog-control';
+	module.props.strings.disabled = 'disabled' in strings ?
+		strings.disabled : 'data-disabled';
 	module.props.strings.requestClose = 'requestClose' in strings ?
 		strings.requestClose : `data-request-close`;
 	module.props.strings.hidden = 'hidden' in strings ?

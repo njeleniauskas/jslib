@@ -52,8 +52,8 @@ By default, a dialog will be moded. However, additional arguments may also be in
 
 <br>
 
-# Opening a di opening
-If authors wish, they can prevent a dialog from opening by not including-or-removing the `controlAttribute` on the dialog control element. This gives authors a way to preserve the same focus target, while allowing the functionality of that control to be changed.
+# Opening a dialog
+If authors wish, they can prevent a dialog from opening in two ways. Either by adding a `disabled` attribute onto the control, or by not including-or-removing the `controlAttribute` on the dialog control element. This second option also gives authors a way to preserve the same focus target while allowing the functionality of that control to be changed (not just disabled).
 
 <br>
 
