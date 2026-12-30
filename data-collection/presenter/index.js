@@ -22,7 +22,7 @@ import addCustomEvents from './library/add-custom-events.js';
  */
 
 class DataCollectionPresenter {
-	#processOrder = 2;
+	#processOrder = 3;
 
 	constructor(params) {
 		this.id = null;
