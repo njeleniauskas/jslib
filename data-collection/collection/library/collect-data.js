@@ -1,7 +1,7 @@
 import convertObjectToArray from '../../../common/utilities/convert-object-to-array.js';
 import validPropertyValue from '../../../common/utilities/valid-property-value.js';
+import sortDataCollection from '../../common/sort-data-collection.js';
 
-import presortCollection from './presort-collection.js';
 import prefilterCollection from './prefilter-collection.js';
 
 /**
@@ -44,9 +44,9 @@ async function collectData(module, params) {
 		}
 
 		if (validPropertyValue(transform, 'presort') && Object.keys(transform.presort).length !== 0) {
-			results = presortCollection(results, {
-				'prop': transform.presort.prop,
-				'direction': transform.presort.direction
+			sortDataCollection(results, {
+				prop: transform.presort.prop,
+				direction: transform.presort.direction
 			});
 		}
 	}
