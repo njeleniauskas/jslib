@@ -1,0 +1,14 @@
+/**
+ *
+ * @param {object} module
+ * @param {object} DataCollection
+ */
+
+function connectDataCollection(module, DataCollection) {
+	if (module.id === DataCollection.id) {
+		module.data = DataCollection.data;
+		module.props.name = DataCollection.props.name;
+	}
+}
+
+export default connectDataCollection;
