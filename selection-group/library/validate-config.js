@@ -1,4 +1,4 @@
-import validPropertyValue from '../../../common/utilities/valid-property-value.js';
+import validPropertyValue from '../../common/utilities/valid-property-value.js';
 
 function validateConfig(params) {
 	const errors = [];

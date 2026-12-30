@@ -1,4 +1,4 @@
-import handleErrors from '../../common/utilities/handle-errors.js';
+import handleErrors from '../common/utilities/handle-errors.js';
 import validateConfig from './library/validate-config.js';
 import setConfiguration from './library/set-configuration.js';
 import addFunctions from './library/add-functions.js';
