@@ -1,7 +1,7 @@
 import updateGroupSelection from '../../common/group-selection/update-group-selection.js';
 import updateMultipleSelection from '../../common/group-selection/update-multi-selection.js';
 import getUpdateStatus from './get-update-status.js';
-import updateMode from '../../common/control-mode/update-mode.js';
+import updateMode from '../../common/moded-controls/update-mode.js';
 
 function handleMultipleSelection(module, control, event) {
 	const pressed = control.getAttribute(module.props.attributes.controlState);
