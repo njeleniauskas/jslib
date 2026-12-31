@@ -33,9 +33,8 @@ Additional arguments are as follows:
  *
  * @param {object} [params.data.transform]
  * @param {string} [params.data.transform.objectKeyName] - The property name for the key that will store the object property key. When the JSON is a map (not an array of objects).
- * @param {{prop: string, value: string}[]}} [params.data.transform.prefilter] - An array of prefilter key/value objects. * @param {object} [params.data.transform.presort]
- * @param {string} [params.data.transform.presort.prop] - The object property to sort by.
- * @param {'asc' | 'desc'} [params.data.transform.presort.direction] - The sort direction needed. */
+ * @param {{prop: string, value: string}[]}} [params.data.transform.prefilter] - An array of prefilter key/value objects.
+ * @param {array} [params.data.transform.presort] - An array of { prop, direction} objects to sort the collection against.
 ```
 
 <br>
@@ -56,10 +55,12 @@ collection.getCollection({
 	resource: './test-fruits.json',
 	name: 'Fruits',
 	transform: {
-		presort: {
-			prop: 'name',
-			direction: 'asc' //default: 'asc'
-		}
+		presort: [
+			{
+				prop: 'name',
+				direction: 'asc' //default: 'asc'
+			}
+		]
 	}
 })
 .then((data) => {
@@ -89,13 +90,19 @@ Finally, getCollection returns a promise with the `data.live` if authors wish to
 <br>
 
 ## Pre-Filtering and Sorting
-If arguments are provided, the data collection can be filtered and/or sorted to condition the reference data as needed. Note however that if these features are used that only shallow keys are available for pre-filtering/sorting at present (no nested keys). Filters do however take an array of objects to allow multiple filters to be used:
+If arguments are provided, the data collection can be filtered and/or sorted to condition the reference data as needed. Note however that if these features are used that only shallow keys are available for pre-filtering/sorting at present (no nested keys), and both take an array of objects to allow multiple properties to be used:
 
 ```javascript
 prefilter : [
 	{
 		prop: 'type',
 		value; 'item'
+	}
+]
+presort : [
+	{
+		prop: 'type',
+		direction; 'asc'
 	}
 ]
 ```

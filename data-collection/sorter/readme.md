@@ -21,11 +21,9 @@ If authors are setting up a collection to be initially rendered on the front-end
 const args {
 	functions: {
 		getState: () => {
-			//get the data somehow
+			//get the array data somehow
 
-			return {
-				prop, direction
-			}
+			return state; //array of {prop, direction} objects
 		}
 	}
 }
@@ -38,8 +36,7 @@ During operation, the sorter class also needs to update sort params. In this sit
 ```javascript
 eventTarget.dispatchEvent(new CustomEvent('data-collection-sorter/{id}:update-sort-params', {
 	detail: {
-		prop,
-		direction
+		state
 	}
 }));
 ```
