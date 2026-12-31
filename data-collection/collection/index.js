@@ -20,9 +20,8 @@ import parseResponseJSON from './library/parse-response-json.js';
  *
  * @param {object} [params.data.transform]
  * @param {string} [params.data.transform.objectKeyName] - The property name for the key that will store the object property key. When the JSON is a map (not an array of objects).
- * @param {{prop: string, value: string}[]}} [params.data.transform.prefilter] - An array of prefilter key/value objects. * @param {object} [params.data.transform.presort]
- * @param {string} [params.data.transform.presort.prop] - The object property to sort by.
- * @param {'asc' | 'desc'} [params.data.transform.presort.direction] - The sort direction needed.
+ * @param {{prop: string, value: string}[]}} [params.data.transform.prefilter] - An array of prefilter key/value objects.
+ * @param {array} [params.data.transform.presort] - An array of { prop, direction} objects to sort the collection against.
  */
 
 class DataCollection {
