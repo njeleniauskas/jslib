@@ -55,15 +55,17 @@ function handleBinaryEvent(params) {
 		updateGroupSelection(params.nodes.control, updateFunction, args);
 		updateFilterState(params.state, stateArgs);
 
-		const isValidResetCondition = getResetNodeConditions({
+		const isValidToggleCondition = getResetNodeConditions({
+			'group': params.props.group,
 			'nodes': params.nodes,
 			'hasReset': 'reset' in params.props.attributes,
 			'multiSelection': params.props.multiSelection,
 			'filter': params.state.filter,
 			'indicatorVisible': params.props.indicators.resetVisible,
+			'indicatorSelected': params.props.indicators.selected,
 		});
 
-		if (isValidResetCondition) {
+		if (isValidToggleCondition) {
 			toggleResetNode({
 				'node': params.nodes.reset,
 				'indicatorVisible': params.props.indicators.resetVisible,
