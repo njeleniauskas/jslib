@@ -3,7 +3,7 @@ function isExitCondition(control, props, shiftKey) {
 	if (!mode) return false;
 
 	const index = props.modes.values.indexOf(mode);
-	const lastIndex = props.modes.length - 1;
+	const lastIndex = props.modes.values.length - 1;
 	return shiftKey ? index === 0 : index === lastIndex;
 }
 
