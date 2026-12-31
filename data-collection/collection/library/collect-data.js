@@ -43,11 +43,8 @@ async function collectData(module, params) {
 			results = prefilterCollection(results, transform.prefilter);
 		}
 
-		if (validPropertyValue(transform, 'presort') && Object.keys(transform.presort).length !== 0) {
-			sortDataCollection(results, {
-				prop: transform.presort.prop,
-				direction: transform.presort.direction
-			});
+		if (validPropertyValue(transform, 'presort') && transform.presort.length !== 0) {
+			sortDataCollection(results, transform.presort);
 		}
 	}
 
