@@ -1,16 +1,13 @@
 import createNewFragment from './create-new-fragment.js';
 
 /**
- *
  * @param {object} params.presenter - The presenter class.
- * @param {object} params.params - Parameters passed to this function (not needed/?)
  */
 
 function renderCollection(presenter) {
 	presenter.eventTarget.dispatchEvent(new CustomEvent(`data-collection/${presenter.id}:render-collection-start`));
 
-	const attribute = presenter.props.attributes.collection;
-	const id = presenter.id;
+	const attributes = presenter.props.attributes;
 	let newFragment;
 	let message;
 
@@ -34,13 +31,15 @@ function renderCollection(presenter) {
 	};
 
 	newFragment = createNewFragment(args);
-	presenter.nodes.collection = presenter.nodes.container.querySelector(`[${attribute}="${id}"]`);
 
 	if (presenter.nodes.collection !== null || presenter.nodes.collection !== undefined) {
 		presenter.nodes.container.replaceChildren();
 	}
 
 	presenter.nodes.container.appendChild(newFragment);
+
+	presenter.nodes.collection = presenter.nodes.container.querySelector(`[${attributes.collection}]`);
+	presenter.nodes.message = presenter.nodes.container.querySelector(`[${attributes.message}]`);
 
 	if (presenter.liveRegionManager !== null) {
 		presenter.liveRegionManager.addMessage(message);

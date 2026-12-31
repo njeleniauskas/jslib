@@ -16,7 +16,7 @@ function addCustomEvents(module) {
 		updateCollectionName(module, detail.name);
 	});
 	module.eventTarget.addEventListener(`data-collection/${module.id}:update-presenter-state`, ({ detail }) => {
-		updateState(module, detail.params)
+		updateState(module, detail);
 	});
 
 	addOrderedListener(
