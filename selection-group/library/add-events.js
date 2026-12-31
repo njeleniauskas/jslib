@@ -1,36 +1,26 @@
-import updateGroupSelection from '../../common/group-selection/update-group-selection.js';
-import updateSingleSelection from '../../common/group-selection/update-single-selection.js';
-import updateMultipleSelection from '../../common/group-selection/update-multi-selection.js';
+import handleSingleSelection from './handle-single-selection.js';
+import handleMultipleSelection from './handle-multiple-selection.js';
 
 function addEvents(module) {
+	const handler = module.props.multiSelection ?
+		handleMultipleSelection : handleSingleSelection;
+
 	module.nodes.container.addEventListener('click', (event) => {
-		const control = event.target.closest(module.props.attributes.control);
+		const control = event.target.closest(module.props.selectors.control);
 
 		if (!control) return;
-		if (control.getAttribute(module.props.state.active) === 'false') {
-			const callback = module.props.multiSelection ?
-				updateMultipleSelection : updateSingleSelection;
 
-			updateGroupSelection(module.nodes.controls, callback, {
-				targetNode: control,
-				selectionAttribute: module.props.state.active,
-				selectionByValue: true
-			});
+		handler(module, control, event);
+	});
 
-			module.functions.updateGroupEnd?.(control, module.nodes, module.props);
-			module.eventTarget?.dispatchEvent(new CustomEvent(`selection-group/${module.id}:update-group-end`, {
-				detail: {
-					activeControl: control
-				}
-			}));
-		} else {
-			module.functions.updateControl?.(control, module.props);
-			module.eventTarget?.dispatchEvent(new CustomEvent(`selection-group/${module.id}:update-control`, {
-				detail: {
-					activeControl: control
-				}
-			}));
-		}
+	module.nodes.container.addEventListener('keydown', (event) => {
+		if (![' ', 'Enter'].includes(event.key)) return;
+		const control = event.target.closest(module.props.selectors.control);
+
+		if (!control) return;
+		event.preventDefault(); //prevents trailing click event
+
+		handler(module, control, event);
 	});
 }
 

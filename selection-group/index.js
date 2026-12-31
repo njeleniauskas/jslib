@@ -9,12 +9,19 @@ import addEvents from './library/add-events.js';
  * @param {object} params
  * @param {string} params.id - The id for the containing element
  *
- * @param {object} [params.attributes]
- * @param {string} [params.attributes.container] - The attribute for the container element.
- * @param {string} [params.attributes.control] - The attribute for controls.
+ * @param {object} [params.selectors]
+ * @param {string} [params.selectors.container] - The attribute for the container element.
+ * @param {string} [params.selectors.control] - The attribute for controls.
  *
- * @param {string} [params.state]
- * @param {string} [params.state.active] - The attribute identifying the state of controls.
+ * @param {object} [params.attributes]
+ * @param {string} [params.attributes.control] -
+ * @param {string} [params.attributes.controlState] -
+ * @param {string} [params.attributes.controlValue] -
+ * @param {string} [params.attributes.controlMode] -
+ *
+ * @param {string} [params.multiSelection]
+ * @param {string} [params.modedControls]
+ * @param {string} [params.modes]
  *
  */
 
@@ -22,23 +29,28 @@ class SelectionGroup {
 	constructor(params) {
 		this.id = null;
 		this.props = {
-			attributes: {
+			selectors: {
 				container: null,
 				control: null,
 			},
-			state: {
-				active: null,
+			attributes: {
+				control: null,
+				controlState: null,
+				controlValue: null,
+				controlMode: null,
 			},
 			multiSelection: false,
+			modedControls: false,
+			modes: null,
 		};
 		this.nodes = {
 			container: null,
 			controls: null,
 		};
 		this.functions = {
-			updateGroupEnd: null,
-			updateControl: null,
+			updateState: null,
 		};
+		this.state = [];
 		this.eventTarget = null;
 
 		this.#init(params);
@@ -58,6 +70,11 @@ class SelectionGroup {
 
 	getActiveControl() {
 		return this.nodes.controls.find((control) => control.getAttribute(this.props.state.active) === 'true');
+	}
+
+	getState() {
+		this.functions.updateState(this);
+		return this.state;
 	}
 }
 

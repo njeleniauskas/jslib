@@ -37,6 +37,7 @@ Additional arguments that can be passed include:
 
 <br>
 
+KILL THE HOOKS
 # Extending functionality
 On its own a `SelectionGroup` isn't very useful. Thus, there are two ways to extend the behavior of this component. First, authors can pass in custom functions to respond to two events:
 
