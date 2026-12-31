@@ -14,15 +14,17 @@ import addEvents from './library/add-events.js';
  * @param {string} [params.selectors.control] - The attribute for controls.
  *
  * @param {object} [params.attributes]
- * @param {string} [params.attributes.control] -
- * @param {string} [params.attributes.controlState] -
- * @param {string} [params.attributes.controlValue] -
- * @param {string} [params.attributes.controlMode] -
+ * @param {string} [params.attributes.control] - The control attribute.
+ * @param {string} [params.attributes.controlState] - The state attribute.
+ * @param {string} [params.attributes.controlValue] - The attribute that stores the control's value.
+ * @param {string} [params.attributes.controlMode] - The attribute for the mode of the control.
  *
- * @param {string} [params.multiSelection]
- * @param {string} [params.modedControls]
- * @param {string} [params.modes]
+ * @param {boolean} [params.multiSelection] - Whether controls are single or multi-select.
+ * @param {boolean} [params.modedControls] - Whether controls have modes or not.
  *
+ * @param {object} [params.modes]
+ * @param {string} [params.modes.name] - The name of the mode (for state).
+ * @param {array} [params.modes.values] - The array of modes.
  */
 
 class SelectionGroup {
@@ -41,7 +43,10 @@ class SelectionGroup {
 			},
 			multiSelection: false,
 			modedControls: false,
-			modes: null,
+			modes: {
+				name: null,
+				values: null,
+			},
 		};
 		this.nodes = {
 			container: null,
@@ -66,10 +71,6 @@ class SelectionGroup {
 		} catch (errors) {
 			handleErrors(errors);
 		}
-	}
-
-	getActiveControl() {
-		return this.nodes.controls.find((control) => control.getAttribute(this.props.state.active) === 'true');
 	}
 
 	getState() {

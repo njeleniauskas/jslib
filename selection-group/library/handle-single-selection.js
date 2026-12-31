@@ -1,7 +1,7 @@
 import updateGroupSelection from '../../common/group-selection/update-group-selection.js';
 import updateSingleSelection from '../../common/group-selection/update-single-selection.js';
-import updateMode from '../../common/control-mode/update-mode.js';
-import updateGroupModes from '../../common/control-mode/update-group-modes.js';
+import updateMode from '../../common/moded-controls/update-mode.js';
+import updateGroupModes from '../../common/moded-controls/update-group-modes.js';
 
 function handleSingleSelection(module, control, event) {
 	if (control.getAttribute(module.props.attributes.controlState) === 'false') {
@@ -15,7 +15,7 @@ function handleSingleSelection(module, control, event) {
 			updateGroupModes({
 				controls: module.nodes.controls,
 				control,
-				mode: module.props.modes[0],
+				mode: module.props.modes.values[0],
 				attribute: module.props.attributes.controlMode
 			});
 		}
@@ -29,7 +29,7 @@ function handleSingleSelection(module, control, event) {
 	} else {
 		if (canUpdateMode(module)) {
 			updateMode(control, module.props.attributes.controlMode, {
-				modes: module.props.modes,
+				modes: module.props.modes.values,
 				shiftKey: event.shiftKey,
 				method: 'wrap'
 			});
@@ -45,7 +45,7 @@ function handleSingleSelection(module, control, event) {
 }
 
 function canUpdateMode(module) {
-	return module.props.modedControls && module.props.modes.length !== 0;
+	return module.props.modedControls && module.props.modes.values.length !== 0;
 }
 
 export default handleSingleSelection;

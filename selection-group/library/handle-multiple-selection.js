@@ -22,7 +22,7 @@ function handleMultipleSelection(module, control, event) {
 
 	if (canUpdate.mode) {
 		updateMode(control, module.props.attributes.controlMode, {
-			modes: module.props.modes,
+			modes: module.props.modes.values,
 			shiftKey: event.shiftKey,
 			method: 'step'
 		});

@@ -25,41 +25,45 @@ const selectionGroup = new SelectionGroup({
 Additional arguments that can be passed include:
 
 ```javascript
-/*
- * @param {object} [params.attributes]
- * @param {string} [params.attributes.container] - The attribute for the container  element.
- * @param {string} [params.attributes.control] - The attribute for controls.
+/**
+ * @param {object} [params.selectors]
+ * @param {string} [params.selectors.container] - The attribute for the container element.
+ * @param {string} [params.selectors.control] - The attribute for controls.
  *
- * @param {string} [params.state]
- * @param {string} [params.state.active] - The attribute identifying the state of controls.
+ * @param {object} [params.attributes]
+ * @param {string} [params.attributes.control] - The control attribute.
+ * @param {string} [params.attributes.controlState] - The state attribute.
+ * @param {string} [params.attributes.controlValue] - The attribute that stores the control's value.
+ * @param {string} [params.attributes.controlMode] - The attribute for the mode of the control.
+ *
+ * @param {boolean} [params.multiSelection] - Whether controls are single or multi-select.
+ * @param {boolean} [params.modedControls] - Whether controls have modes or not.
+ *
+ * @param {object} [params.modes]
+ * @param {string} [params.modes.name] - The name of the mode (for state).
+ * @param {array} [params.modes.values] - The array of modes.
  */
 ```
 
 <br>
 
-KILL THE HOOKS
-# Extending functionality
-On its own a `SelectionGroup` isn't very useful. Thus, there are two ways to extend the behavior of this component. First, authors can pass in custom functions to respond to two events:
 
-```javascript
-const args = {
-	functions: {
-		updateGroupEnd: updateGroupFn,
-		updateControl: updateControlFn
-	}
-}
-```
-
-The `updateGroupEnd` fires at the end of a selection change, while `updateControl` fires if a currently selected control is clicked. Either callback can be used to provide more functionality needed.
+# Configurations
+The default setup of a `SelectionGroup` is where controls are single selection, single state. But if needed, authors can adjust this by passing in different arguments.
 
 <br>
 
-The second way to extend this component is by including an `EventTarget` interface as an argument (e.g. `eventTarget: interface`). When included, authors can respond to two custom events, which mirror the call of position of each custom function: `selection-group/{id}:update-group-end` and `selection-group/{id}:update-control`. And both events pass the currently clicked/selected target as an argument via `detail.activeControl`.
+When `multiSelection: true`, every control can be selected.
 
+<br>
 
-# Public methods
-If needed, authors can use the class method `getActiveControl()` to return the currently active control. This allows other functions to easily query the state of this component as needed.
+When `modedControls: true`, controls can have more than 2 states beyond active/inactive. These modes are defined by the `modes` argument, and authors need to pass in a `name` array of `values` that represent each mode when a control is "active" (pressed, selected, checked) — `direction` controls that can be set to `['asc', 'desc']` when active for example.
 
+<br>
 
-# Notes
-- explore multi-selection functionality.
+# Extending functionality
+On its own a `SelectionGroup` isn't very useful. Thus, there are two ways to extend the behavior of this component. First, the class will internally track the state of the component (active properties and modes) and can be queried via that `getState()` method. This returns an array of params that can be used.
+
+<br>
+
+The second way to extend this component is by including an `EventTarget` interface as an argument (the `eventTarget` arg). When included, authors can respond to two custom events, which are called at the end of a selection event: `selection-group/{id}:update-group-end` and `selection-group/{id}:update-control`. Both events pass the internal state as an argument via `detail.state`.

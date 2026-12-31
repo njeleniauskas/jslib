@@ -24,7 +24,7 @@ function setConfiguration(module, params) {
 	module.props.modedControls = 'modedControls' in params ?
 		params.modedControls : false;
 	module.props.modes = 'modes' in params ?
-		params.modes : [];
+		params.modes : null;
 
 	module.eventTarget = params.eventTarget ? params.eventTarget : null;
 }

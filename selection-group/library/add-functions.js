@@ -7,7 +7,7 @@ function addFunctions(module, params) {
 		module.functions[key] = callback;
 	}
 
-	if (!('updateState' in params.functions)) {
+	if (!('updateState' in functions)) {
 		module.functions.updateState = updateState;
 	}
 }
