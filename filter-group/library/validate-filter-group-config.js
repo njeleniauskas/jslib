@@ -18,11 +18,14 @@ function validateFilterGroupConfig(params) {
 		throw new Error('args is either missing or empty.');
 	}
 
+	if (!validPropertyValue(params, 'group')) {
+		errors.push(new Error('args.group is required.'));
+	}
 
 	if (!validPropertyValue(params, 'type')) {
 		errors.push(new Error('args.type is required.'));
 	} else {
-		if (!['binary', 'input'].some(type => type === params.type)) {
+		if (!['binary', 'input'].includes(params.type)) {
 			errors.push(new Error('args.type must be "binary" or "input".'));
 		}
 	}

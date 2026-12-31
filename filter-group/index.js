@@ -11,6 +11,7 @@ import getToggleNodeState from './library/get-toggle-node-state.js';
  * A class managing a single FilterGroup component.
  * @param {object} params
  * @param {'binary' | 'input'} params.type - The type of control in the group (binary or input).
+ * @param {string} params.group - The propery name(s) of the group (space separated).
  * @param {boolean} [params.multiSelection] - Flag for single, or multiselection behavior.
  * @param {object} params.attributes - Data attribute strings (without brackets).
  * @param {string} params.attributes.group - The group reference property (private).
@@ -105,7 +106,6 @@ class FilterGroup {
 		getNodes(this.nodes, this.props.attributes);
 		addInterfaceEvents(this);
 
-		this.props.group = this.nodes.group.getAttribute(this.props.attributes.group);
 		this.props.id = this.props.group;
 
 		addCustomEvents(this);
