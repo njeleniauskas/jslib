@@ -47,10 +47,6 @@ class DataCollectionSorter {
 
 	sortCollection() {
 		sortDataCollection(this.data.live, this.state);
-		// sortDataCollection(this.data.live, {
-		// 	prop: this.state.sortProp,
-		// 	direction: this.state.sortDirection
-		// });
 	}
 
 	getProcessOrder() {
