@@ -25,10 +25,7 @@ class DataCollectionSorter {
 		this.functions = {
 			getState: null
 		};
-		this.state = {
-			sortProp: null,
-			sortDirection: null
-		};
+		this.state = [];
 		this.eventTarget = null;
 
 		this.#init(params);
@@ -49,10 +46,11 @@ class DataCollectionSorter {
 	}
 
 	sortCollection() {
-		sortDataCollection(this.data.live, {
-			prop: this.state.sortProp,
-			direction: this.state.sortDirection
-		});
+		sortDataCollection(this.data.live, this.state);
+		// sortDataCollection(this.data.live, {
+		// 	prop: this.state.sortProp,
+		// 	direction: this.state.sortDirection
+		// });
 	}
 
 	getProcessOrder() {

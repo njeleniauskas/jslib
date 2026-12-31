@@ -9,10 +9,7 @@ function addCustomEvents(module) {
 	});
 
 	module.eventTarget.addEventListener(`data-collection-sorter/${module.id}:update-sort-params`, ({ detail }) => {
-		const { prop, direction } = detail;
-
-		if (prop) module.state.sortProp = prop;
-		if (direction) module.state.sortDirection = direction;
+		module.state = detail.state;
 
 		module.eventTarget.dispatchEvent(new CustomEvent(`data-collection/${module.id}:process-collection`));
 	});
@@ -22,7 +19,7 @@ function addCustomEvents(module) {
 		`data-collection/${module.id}:process-collection`,
 		() => module.sortCollection(),
 		module.getProcessOrder()
-	)
+	);
 }
 
 export default addCustomEvents;
